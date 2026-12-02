@@ -27,9 +27,9 @@ const BRAND_TAGS = ["Product Thinking", "Visual Craft", "Curiosity"];
 const INTRO =
   "Painting taught me to see what a system wants to become before it knows itself. Ten years across canvas, spatial design, and digital products turned that instinct into a method.";
 
-// the "now" block: O2 Tech AI's product demo film (O2AI Demo New) (muted, subtitles burned
-// in, loops while on screen); the block opens the O2 case study
-const NOW_FILM = { src: "/assets/o2/o2-film-v8.mp4", poster: "/assets/o2/o2-film-v8-still.jpg" };
+// the "now" block: the O2 × Flex film (flex-full-v11d; muted, captions in the
+// picture, loops while on screen); the block opens the O2 case study
+const NOW_FILM = { src: "/assets/o2/o2-flex-film-v11d.mp4", poster: "/assets/o2/o2-flex-film-v11d-still.jpg" };
 const O2_CASE = "/work/o2";
 
 // Meituan block hidden from the homepage for now (2026-10-16); flip to restore
@@ -37,12 +37,14 @@ const SHOW_MEITUAN = false;
 
 const MEITUAN_PROTOTYPE = "/assets/meituan-im/Revised%20Repair%20Flow.html#flow=default&rail=0&autoplay=1";
 
-// qbix.space's homepage, live; the hero still covers the block until it paints
-const QBIX = { href: "https://qbix.space", poster: "/assets/work/qbix-still.jpg" };
+// Qbix Motion: a reel of the library's own 16:9 export films, newest first
+// (photo lift, pointer morph, blur edge, lift menu, card to page, rank drag,
+// corner float, detent dial, weight field, passkey sign-in, context compact)
+const QBIX = { href: "https://qbix.space/motion", src: "/assets/work/qbix-motion-reel.mp4", poster: "/assets/work/qbix-motion-reel-still.jpg" };
 
-// O2's landing page can't be framed (it sends X-Frame-Options), so the block
-// plays a recording of its hero: the camera flying along the production line
-const LANDING = { href: "https://landing.ui.o2tech.ai/", src: "/assets/o2/o2-landing-loop.mp4", poster: "/assets/o2/o2-landing-still.jpg" };
+// the O2 product film (o2-full-film-v8, muted); the block opens the O2 case
+// study, where it plays with sound
+const PRODUCT_FILM = { src: "/assets/o2/o2-film-v8.mp4", poster: "/assets/o2/o2-film-v8-still.jpg" };
 
 
 /* True below the `md` breakpoint. Layout is handled in CSS; this only gates
@@ -114,74 +116,6 @@ function useDeferredMount<T extends HTMLElement>(delay = 700) {
     };
   }, [delay]);
   return { ref, mount };
-}
-
-/* A live website rendered at a desktop width and scaled into the block; its
-   viewport height follows the block's aspect, so the page fills edge to edge.
-   Presentational (no pointer events); a poster covers it until it loads.
-   While the block is resizing (the board's reflow) the page keeps its
-   viewport and is only scaled to cover; it is re-fitted once the block
-   settles, so the site never re-lays out every frame. */
-function LiveSite({ src, poster, title, width = 1440, minViewport = 0, maxViewport = 0 }: { src: string; poster: string; title: string; width?: number; minViewport?: number; maxViewport?: number }) {
-  const { ref, mount } = useDeferredMount<HTMLDivElement>(600);
-  const [box, setBox] = useState({ w: 0, h: 0 });
-  const [view, setView] = useState({ w: 0, h: 0 });
-  const [loaded, setLoaded] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    // a short, wide block widens the virtual viewport instead of squashing the
-    // page below `minViewport` px tall, so its layout never collapses; a tall,
-    // narrow block narrows it instead (down to a phone width), so the page is
-    // never stretched past `maxViewport` px tall
-    const fit = (w: number, h: number) => {
-      const aspect = w / h;
-      let vw = width;
-      if (minViewport) vw = Math.max(vw, Math.round(aspect * minViewport));
-      if (maxViewport) vw = Math.min(vw, Math.max(390, Math.round(aspect * maxViewport)));
-      return { w: vw, h: Math.round((h * vw) / w) };
-    };
-    let settle = 0;
-    let first = true;
-    const ro = new ResizeObserver(([e]) => {
-      const { width: w, height: h } = e.contentRect;
-      if (!w || !h) return;
-      setBox({ w, h });
-      clearTimeout(settle);
-      if (first) setView(fit(w, h));
-      else settle = window.setTimeout(() => setView(fit(w, h)), 220);
-      first = false;
-    });
-    ro.observe(el);
-    return () => {
-      ro.disconnect();
-      clearTimeout(settle);
-    };
-  }, [ref, width, minViewport, maxViewport]);
-  const scale = view.w ? Math.max(box.w / view.w, box.h / view.h) : 0;
-  return (
-    <div ref={ref} className="absolute inset-0 overflow-hidden">
-      {mount && scale ? (
-        <iframe
-          src={src}
-          title={title}
-          tabIndex={-1}
-          // qbix.space plays a ~2.5s dark intro after load; hold the poster
-          // until its hero is up, so the block never flashes black
-          onLoad={() => window.setTimeout(() => setLoaded(true), 3000)}
-          className="pointer-events-none absolute left-0 top-0 border-0"
-          style={{ width: view.w, height: view.h, transform: `scale(${scale})`, transformOrigin: "top left" }}
-        />
-      ) : null}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={poster}
-        alt=""
-        aria-hidden
-        className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ${loaded ? "opacity-0" : "opacity-100"}`}
-      />
-    </div>
-  );
 }
 
 /* The Meituan prototype, live. Its 480×1000 canvas is white around the phone,
@@ -566,28 +500,6 @@ export function BentoHome() {
 
   return (
     <div className="relative min-h-[100svh] bg-[#0a0b0c] text-white md:h-[100svh] md:overflow-hidden">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          backgroundImage: "radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1.5px)",
-          backgroundSize: "13px 13px",
-          WebkitMaskImage: "radial-gradient(120% 90% at 85% 4%, black 0%, transparent 62%)",
-          maskImage: "radial-gradient(120% 90% at 85% 4%, black 0%, transparent 62%)",
-        }}
-      />
-      {/* mirrored corner — dot-matrix anchored bottom-left */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          backgroundImage: "radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1.5px)",
-          backgroundSize: "13px 13px",
-          WebkitMaskImage: "radial-gradient(110% 85% at 8% 97%, black 0%, transparent 60%)",
-          maskImage: "radial-gradient(110% 85% at 8% 97%, black 0%, transparent 60%)",
-        }}
-      />
-
       {/* on a desktop the switch is a block in the bento (col 1); phones keep the bottom pill */}
       <SideRail active="home" desktop={false} />
 
@@ -631,16 +543,16 @@ export function BentoHome() {
               right columns take the spare width. Pointing at Qbix presses
               the film to 72% (--press) so Qbix gets the height ===== */}
           <div data-col data-grow="1.25" className="contents md:flex md:min-h-0 md:max-w-[calc((100svh_-_158px)_/_1.125_+_16px)] md:flex-[2.05] md:flex-col md:gap-2.5 md:[container-type:size]">
-            {/* qbix — the live homepage; the block opens the site */}
-            <BentoCard live="grow" press={0.72} label="Qbix Studio" headerRight={<CornerArrow href="https://qbix.space" label="Open qbix.space" />} surface="dark" drag={drag} index={3} className="order-4 col-span-2 min-h-0 md:order-none md:flex-1">
-              <a href="https://qbix.space" target="_blank" rel="noopener noreferrer" aria-label="Open qbix.space in a new tab" className="absolute inset-0 z-30 block" />
-              <div className="pointer-events-none relative mx-2 mb-2 aspect-video overflow-hidden rounded-[14px] bg-[#0b0b0b] md:aspect-auto md:min-h-0 md:flex-1">
-                <LiveSite src={QBIX.href} poster={QBIX.poster} title="qbix.space homepage" width={1200} minViewport={640} maxViewport={880} />
+            {/* qbix — the motion library's reel; the block opens the library */}
+            <BentoCard live="grow" press={0.72} label="Qbix Motion" headerRight={<CornerArrow href={QBIX.href} label="Open Qbix Motion" />} surface="dark" drag={drag} index={3} className="order-4 col-span-2 min-h-0 md:order-none md:flex-1">
+              <a href={QBIX.href} target="_blank" rel="noopener noreferrer" aria-label="Open Qbix Motion in a new tab" className="absolute inset-0 z-30 block" />
+              <div className="pointer-events-none relative mx-2 mb-2 aspect-video overflow-hidden rounded-[14px] bg-white md:aspect-auto md:min-h-0 md:flex-1">
+                <InViewVideo src={QBIX.src} poster={QBIX.poster} />
               </div>
             </BentoCard>
 
 
-            {/* O2 Tech AI — "right now"; the block opens the brief case study */}
+            {/* O2 Tech AI — "right now", the Flex film; the block opens the case study */}
             <BentoCard live="fixed" label="O2 Tech AI" headerRight={<CornerArrow href={O2_CASE} label="O2 Tech AI case study" />} surface="dark" drag={drag} index={4} className="order-3 col-span-2 min-h-0 md:order-none md:flex-none">
               <Link href={O2_CASE} aria-label="O2 Tech AI case study" className="absolute inset-0 z-30 block" />
               <div className="pointer-events-none relative z-20 flex shrink-0 items-baseline gap-2 px-4 pb-2">
@@ -697,14 +609,14 @@ export function BentoHome() {
           </div>
           ) : null}
 
-          {/* ===== col 4 — O2 landing(2.2, about 16:10 at rest) · location
+          {/* ===== col 4 — O2 product film(2.2, about 16:10 at rest) · location
               globe(4) · journey(3) ===== */}
           <div data-col data-grow="1.5" className="contents md:flex md:min-h-0 md:max-w-[clamp(280px,19vw,370px)] md:flex-[0.9] md:flex-col md:gap-2.5">
-            {/* O2's landing page, recorded; the block opens the live page */}
-            <BentoCard live="grow" label="O2 Landing" headerRight={<CornerArrow href={LANDING.href} label="Open O2's landing page" />} surface="dark" drag={drag} index={7} className="order-5 col-span-2 min-h-0 md:order-none md:flex-[2.2]">
-              <a href={LANDING.href} target="_blank" rel="noopener noreferrer" aria-label="Open landing.ui.o2tech.ai in a new tab" className="absolute inset-0 z-30 block" />
-              <div className="pointer-events-none relative mx-2 mb-2 aspect-[16/10] overflow-hidden rounded-[14px] bg-[#eeefec] md:aspect-auto md:min-h-0 md:flex-1">
-                <InViewVideo src={LANDING.src} poster={LANDING.poster} />
+            {/* the O2 product film; the block opens the case study */}
+            <BentoCard live="grow" label="O2 Product film" headerRight={<CornerArrow href={O2_CASE} label="O2 Tech AI case study" />} surface="dark" drag={drag} index={7} className="order-5 col-span-2 min-h-0 md:order-none md:flex-[2.2]">
+              <Link href={O2_CASE} aria-label="O2 Tech AI case study" className="absolute inset-0 z-30 block" />
+              <div className="pointer-events-none relative mx-2 mb-2 aspect-video overflow-hidden rounded-[14px] bg-[#141416] md:aspect-auto md:min-h-0 md:flex-1">
+                <InViewVideo src={PRODUCT_FILM.src} poster={PRODUCT_FILM.poster} />
               </div>
             </BentoCard>
 

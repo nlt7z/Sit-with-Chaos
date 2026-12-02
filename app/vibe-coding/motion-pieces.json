@@ -1,0 +1,1358 @@
+[
+ {
+  "id": "endless-grid",
+  "title": "Endless grid",
+  "cat": "Images",
+  "added": "2026-12-01",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "spot-tour",
+  "title": "Spotlight tour",
+  "cat": "Feedback",
+  "added": "2026-12-01",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "nav-morph",
+  "title": "Nav morph",
+  "cat": "Buttons",
+  "added": "2026-12-01",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "widget-grid",
+  "title": "Widget grid",
+  "cat": "Cards",
+  "added": "2026-12-01",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "toc-trace",
+  "title": "Contents trace",
+  "cat": "Scroll",
+  "added": "2026-12-01",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "swipe-actions",
+  "title": "Swipe actions",
+  "cat": "Feedback",
+  "added": "2026-11-30",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "selection-loupe",
+  "title": "Selection loupe",
+  "cat": "Text",
+  "added": "2026-11-30",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "pull-refresh",
+  "title": "Pull to refresh",
+  "cat": "Scroll",
+  "added": "2026-11-30",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "fine-scrub",
+  "title": "Fine scrub",
+  "cat": "Inputs",
+  "added": "2026-11-30",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "pinch-zoom",
+  "title": "Pinch zoom",
+  "cat": "Images",
+  "added": "2026-11-30",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "confirm-press",
+  "title": "Confirm in place",
+  "cat": "Buttons",
+  "added": "2026-11-27",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "aware-underline",
+  "title": "Aware underline",
+  "cat": "Text",
+  "added": "2026-11-27",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "edge-light",
+  "title": "Edge light",
+  "cat": "Cursor",
+  "added": "2026-11-27",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "row-actions",
+  "title": "Row actions",
+  "cat": "Cursor",
+  "added": "2026-11-27",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "add-stepper",
+  "title": "Add stepper",
+  "cat": "Buttons",
+  "added": "2026-11-27",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "slip-under",
+  "title": "Slip under",
+  "cat": "Cards",
+  "added": "2026-11-25",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "tick-off",
+  "title": "Tick off",
+  "cat": "Feedback",
+  "added": "2026-11-25",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "bar-threshold",
+  "title": "Threshold line",
+  "cat": "Data",
+  "added": "2026-11-25",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "bar-race",
+  "title": "Bar race",
+  "cat": "Data",
+  "added": "2026-11-25",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "row-expand",
+  "title": "Row expand",
+  "cat": "Data",
+  "added": "2026-11-25",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "step-ring",
+  "title": "Step ring",
+  "cat": "Loading",
+  "added": "2026-11-25",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "column-drag",
+  "title": "Column drag",
+  "cat": "Data",
+  "added": "2026-11-25",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "brush-zoom",
+  "title": "Brush zoom",
+  "cat": "Data",
+  "added": "2026-11-25",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "dot-regroup",
+  "title": "Dot regroup",
+  "cat": "Data",
+  "added": "2026-11-25",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "iris-clear",
+  "title": "Iris clear",
+  "cat": "Cards",
+  "added": "2026-11-25",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "step-toast",
+  "title": "Step toast",
+  "cat": "Loading",
+  "added": "2026-11-25",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "drill-down",
+  "title": "Drill down",
+  "cat": "Data",
+  "added": "2026-11-25",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "step-wheel",
+  "title": "Step wheel",
+  "cat": "Loading",
+  "added": "2026-11-25",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "table-to-chart",
+  "title": "Table to chart",
+  "cat": "Data",
+  "added": "2026-11-24",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "plan-rewrite",
+  "title": "Plan rewrite",
+  "cat": "Agent",
+  "added": "2026-11-24",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "canvas-split",
+  "title": "Canvas split",
+  "cat": "Cards",
+  "added": "2026-11-24",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "command-pages",
+  "title": "Command pages",
+  "cat": "Inputs",
+  "added": "2026-11-24",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "marquee-select",
+  "title": "Marquee select",
+  "cat": "Cursor",
+  "added": "2026-11-24",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "pin-notes",
+  "title": "Pin notes",
+  "cat": "Feedback",
+  "added": "2026-11-24",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "wrap-around",
+  "title": "Wrap around",
+  "cat": "Text",
+  "added": "2026-11-24",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "message-queue",
+  "title": "Message queue",
+  "cat": "Agent",
+  "added": "2026-11-24",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "line-minimap",
+  "title": "Line minimap",
+  "cat": "Scroll",
+  "added": "2026-11-24",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "node-wire",
+  "title": "Node wire",
+  "cat": "Cursor",
+  "added": "2026-11-24",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "blur-edge",
+  "title": "Blur edge",
+  "cat": "Scroll",
+  "added": "2026-11-23",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "symbol-draw",
+  "title": "Symbol draw",
+  "cat": "Buttons",
+  "added": "2026-11-23",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "live-rescale",
+  "title": "Live rescale",
+  "cat": "Data",
+  "added": "2026-11-23",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "prompt-slots",
+  "title": "Prompt slots",
+  "cat": "Inputs",
+  "added": "2026-11-23",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "parallel-runs",
+  "title": "Parallel runs",
+  "cat": "Agent",
+  "added": "2026-11-23",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "pointer-morph",
+  "title": "Pointer morph",
+  "cat": "Cursor",
+  "added": "2026-11-20",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "fly-through",
+  "title": "Fly through",
+  "cat": "Brand",
+  "added": "2026-11-20",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "swipe-back",
+  "title": "Swipe back",
+  "cat": "Cards",
+  "added": "2026-11-20",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "lift-menu",
+  "title": "Lift menu",
+  "cat": "Buttons",
+  "added": "2026-11-20",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "rank-drag",
+  "title": "Rank drag",
+  "cat": "Data",
+  "added": "2026-11-20",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "stretch-slider",
+  "title": "Stretch slider",
+  "cat": "Inputs",
+  "added": "2026-11-19",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "picker-wheel",
+  "title": "Picker wheel",
+  "cat": "Inputs",
+  "added": "2026-11-19",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "window-settle",
+  "title": "Window settle",
+  "cat": "Scroll",
+  "added": "2026-11-19",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "corner-float",
+  "title": "Corner float",
+  "cat": "Cards",
+  "added": "2026-11-19",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "photo-lift",
+  "title": "Photo lift",
+  "cat": "Images",
+  "added": "2026-11-19",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "follow-presence",
+  "title": "Follow presence",
+  "cat": "Cursor",
+  "added": "2026-11-17",
+  "box": [
+   71,
+   47,
+   658,
+   412
+  ]
+ },
+ {
+  "id": "source-peek",
+  "title": "Source peek",
+  "cat": "Agent",
+  "added": "2026-11-17",
+  "box": [
+   131,
+   119,
+   538,
+   261
+  ]
+ },
+ {
+  "id": "passkey-sign",
+  "title": "Passkey sign-in",
+  "cat": "Feedback",
+  "added": "2026-11-17",
+  "box": [
+   171,
+   60,
+   458,
+   386
+  ]
+ },
+ {
+  "id": "enrich-column",
+  "title": "Enrich column",
+  "cat": "Data",
+  "added": "2026-11-17",
+  "box": [
+   71,
+   50,
+   658,
+   410
+  ]
+ },
+ {
+  "id": "context-compact",
+  "title": "Context compact",
+  "cat": "Agent",
+  "added": "2026-11-17",
+  "box": [
+   131,
+   40,
+   538,
+   427
+  ]
+ },
+ {
+  "id": "semantic-zoom",
+  "title": "Semantic zoom",
+  "cat": "Cards",
+  "added": "2026-11-17",
+  "box": [
+   51,
+   16,
+   698,
+   468
+  ]
+ },
+ {
+  "id": "selection-bar",
+  "title": "Selection bar",
+  "cat": "Buttons",
+  "added": "2026-11-17",
+  "box": [
+   131,
+   28,
+   538,
+   454
+  ]
+ },
+ {
+  "id": "scrub-field",
+  "title": "Scrub field",
+  "cat": "Inputs",
+  "added": "2026-11-17",
+  "box": [
+   71,
+   77,
+   658,
+   352
+  ]
+ },
+ {
+  "id": "generated-card",
+  "title": "Generated card",
+  "cat": "Loading",
+  "added": "2026-11-17",
+  "box": [
+   151,
+   17,
+   498,
+   472
+  ]
+ },
+ {
+  "id": "message-branch",
+  "title": "Message branches",
+  "cat": "Agent",
+  "added": "2026-11-17",
+  "box": [
+   131,
+   96,
+   538,
+   319
+  ]
+ },
+ {
+  "id": "agent-cursor",
+  "title": "Agent cursor",
+  "cat": "Agent",
+  "added": "2026-11-16",
+  "box": [
+   107,
+   26,
+   624,
+   450
+  ]
+ },
+ {
+  "id": "detent-sheet",
+  "title": "Detent sheet",
+  "cat": "Cards",
+  "added": "2026-11-16",
+  "box": [
+   177,
+   5,
+   446,
+   495
+  ]
+ },
+ {
+  "id": "lens-switch",
+  "title": "Lens switch",
+  "cat": "Buttons",
+  "added": "2026-11-16",
+  "box": [
+   139,
+   98,
+   522,
+   315
+  ]
+ },
+ {
+  "id": "card-to-page",
+  "title": "Card to page",
+  "cat": "Cards",
+  "added": "2026-11-16",
+  "box": [
+   47,
+   83,
+   706,
+   340
+  ]
+ },
+ {
+  "id": "thought-fold",
+  "title": "Thought fold",
+  "cat": "Agent",
+  "added": "2026-11-16",
+  "box": [
+   141,
+   50,
+   518,
+   398
+  ]
+ },
+ {
+  "id": "intent-prefetch",
+  "title": "Intent prefetch",
+  "cat": "Cursor",
+  "added": "2026-11-16",
+  "box": [
+   47,
+   31,
+   706,
+   415
+  ]
+ },
+ {
+  "id": "morph-bar",
+  "title": "Morph bar",
+  "cat": "Buttons",
+  "added": "2026-11-16",
+  "box": [
+   147,
+   62,
+   506,
+   387
+  ]
+ },
+ {
+  "id": "detent-dial",
+  "title": "Detent dial",
+  "cat": "Inputs",
+  "added": "2026-11-16",
+  "box": [
+   75,
+   88,
+   652,
+   335
+  ]
+ },
+ {
+  "id": "weight-field",
+  "title": "Weight field",
+  "cat": "Text",
+  "added": "2026-11-16",
+  "box": [
+   51,
+   68,
+   698,
+   370
+  ]
+ },
+ {
+  "id": "dither-load",
+  "title": "Dither load",
+  "cat": "Images",
+  "added": "2026-11-16",
+  "box": [
+   180,
+   17,
+   440,
+   465
+  ]
+ },
+ {
+  "id": "record-change",
+  "title": "Record change",
+  "cat": "Scenes",
+  "added": "2026-11-10",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "sketch-to-speaker",
+  "title": "Sketch to speaker",
+  "cat": "Scenes",
+  "added": "2026-11-10",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "lens-teardown",
+  "title": "Lens teardown",
+  "cat": "Scenes",
+  "added": "2026-11-10",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "flip-plinth",
+  "title": "Flip plinth",
+  "cat": "Images",
+  "added": "2026-11-10",
+  "box": [
+   1,
+   0,
+   595,
+   500
+  ]
+ },
+ {
+  "id": "layer-turns",
+  "title": "Layer turns",
+  "cat": "Loading",
+  "added": "2026-11-10",
+  "box": [
+   0,
+   0,
+   611,
+   500
+  ]
+ },
+ {
+  "id": "etched-mark",
+  "title": "Etched mark",
+  "cat": "Brand",
+  "added": "2026-11-09",
+  "box": [
+   52,
+   23,
+   696,
+   455
+  ]
+ },
+ {
+  "id": "product-scrub",
+  "title": "Product scrub",
+  "cat": "Images",
+  "added": "2026-11-09",
+  "box": [
+   14,
+   50,
+   772,
+   403
+  ]
+ },
+ {
+  "id": "split-bill",
+  "title": "Split bill",
+  "cat": "Inputs",
+  "added": "2026-11-09",
+  "box": [
+   120,
+   77,
+   560,
+   348
+  ]
+ },
+ {
+  "id": "glass-tabs",
+  "title": "Glass tabs",
+  "cat": "Buttons",
+  "added": "2026-11-09",
+  "box": [
+   148,
+   80,
+   507,
+   340
+  ]
+ },
+ {
+  "id": "voice-timeline",
+  "title": "Voice timeline",
+  "cat": "Text",
+  "added": "2026-11-09",
+  "box": [
+   59,
+   91,
+   678,
+   317
+  ]
+ },
+ {
+  "id": "brief-extract",
+  "title": "Brief extract",
+  "cat": "Agent",
+  "added": "2026-11-09",
+  "box": [
+   38,
+   28,
+   700,
+   450
+  ]
+ },
+ {
+  "id": "spending-ring",
+  "title": "Spending ring",
+  "cat": "Data",
+  "added": "2026-11-09",
+  "box": [
+   91,
+   42,
+   619,
+   410
+  ]
+ },
+ {
+  "id": "wiped-frost",
+  "title": "Wiped frost",
+  "cat": "Cursor",
+  "added": "2026-11-09",
+  "box": [
+   76,
+   52,
+   648,
+   396
+  ]
+ },
+ {
+  "id": "glass-composer",
+  "title": "Glass composer",
+  "cat": "Agent",
+  "added": "2026-11-09",
+  "box": [
+   141,
+   66,
+   497,
+   370
+  ]
+ },
+ {
+  "id": "shipment-tracker",
+  "title": "Shipment tracker",
+  "cat": "Data",
+  "added": "2026-11-09",
+  "box": [
+   73,
+   36,
+   631,
+   407
+  ]
+ },
+ {
+  "id": "contrast-check",
+  "title": "Contrast check",
+  "cat": "Feedback",
+  "added": "2026-11-09",
+  "box": [
+   177,
+   33,
+   440,
+   414
+  ]
+ },
+ {
+  "id": "session-booking",
+  "title": "Session booking",
+  "cat": "Inputs",
+  "added": "2026-11-09",
+  "box": [
+   162,
+   10,
+   452,
+   455
+  ]
+ },
+ {
+  "id": "focus-pull",
+  "title": "Focus pull",
+  "cat": "Scroll",
+  "added": "2026-11-09",
+  "box": [
+   180,
+   13,
+   440,
+   456
+  ]
+ },
+ {
+  "id": "rising-frost",
+  "title": "Rising frost",
+  "cat": "Buttons",
+  "added": "2026-11-09",
+  "box": [
+   109,
+   36,
+   582,
+   417
+  ]
+ },
+ {
+  "id": "token-tuner",
+  "title": "Token tuner",
+  "cat": "Buttons",
+  "added": "2026-11-09",
+  "box": [
+   59,
+   31,
+   675,
+   433
+  ]
+ },
+ {
+  "id": "frost-tilt",
+  "title": "Frost tilt",
+  "cat": "Cards",
+  "added": "2026-11-09",
+  "box": [
+   178,
+   69,
+   475,
+   338
+  ]
+ },
+ {
+  "id": "scope-stretch",
+  "title": "Scope stretch",
+  "cat": "Data",
+  "added": "2026-11-06",
+  "box": [
+   72,
+   14,
+   656,
+   475
+  ]
+ },
+ {
+  "id": "deal-to-grid",
+  "title": "Deal to grid",
+  "cat": "Cards",
+  "added": "2026-11-06",
+  "box": [
+   127,
+   30,
+   546,
+   440
+  ]
+ },
+ {
+  "id": "cube-field",
+  "title": "Cube field",
+  "cat": "Backgrounds",
+  "added": "2026-11-06",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ]
+ },
+ {
+  "id": "margin-notes",
+  "title": "Margin notes",
+  "cat": "Scroll",
+  "added": "2026-11-06",
+  "box": [
+   73,
+   0,
+   654,
+   500
+  ]
+ },
+ {
+  "id": "snap-to-grid",
+  "title": "Snap to grid",
+  "cat": "Cursor",
+  "added": "2026-11-06",
+  "box": [
+   76,
+   40,
+   648,
+   424
+  ]
+ },
+ {
+  "id": "kerning-pass",
+  "title": "Kerning pass",
+  "cat": "Text",
+  "added": "2026-11-06",
+  "box": [
+   76,
+   79,
+   648,
+   342
+  ]
+ },
+ {
+  "id": "hold-to-publish",
+  "title": "Hold to publish",
+  "cat": "Buttons",
+  "added": "2026-11-05",
+  "box": [
+   76,
+   105,
+   648,
+   295
+  ]
+ },
+ {
+  "id": "edge-runner",
+  "title": "Edge runner",
+  "cat": "Loading",
+  "added": "2026-11-05",
+  "box": [
+   62,
+   39,
+   676,
+   426
+  ]
+ },
+ {
+  "id": "segment-stretch",
+  "title": "Stretch segments",
+  "cat": "Buttons",
+  "added": "2026-11-05",
+  "box": [
+   92,
+   43,
+   616,
+   418
+  ]
+ },
+ {
+  "id": "copy-done",
+  "title": "Copy to done",
+  "cat": "Buttons",
+  "added": "2026-11-05",
+  "box": [
+   84,
+   57,
+   632,
+   389
+  ]
+ },
+ {
+  "id": "undo-countdown",
+  "title": "Undo countdown",
+  "cat": "Feedback",
+  "added": "2026-11-05",
+  "box": [
+   112,
+   45,
+   576,
+   415
+  ]
+ },
+ {
+  "id": "ask-approve",
+  "title": "Ask to approve",
+  "cat": "Agent",
+  "added": "2026-11-05",
+  "box": [
+   124,
+   6,
+   552,
+   494
+  ]
+ },
+ {
+  "id": "button-to-bar",
+  "title": "Button to bar",
+  "cat": "Loading",
+  "added": "2026-11-05",
+  "box": [
+   124,
+   103,
+   552,
+   298
+  ]
+ },
+ {
+  "id": "step-timer",
+  "title": "Working timer",
+  "cat": "Agent",
+  "added": "2026-11-05",
+  "box": [
+   72,
+   103,
+   656,
+   298
+  ]
+ },
+ {
+  "id": "strength-meter",
+  "title": "Strength meter",
+  "cat": "Inputs",
+  "added": "2026-11-05",
+  "box": [
+   112,
+   105,
+   576,
+   294
+  ]
+ },
+ {
+  "id": "autosave",
+  "title": "Autosave",
+  "cat": "Feedback",
+  "added": "2026-11-05",
+  "box": [
+   92,
+   71,
+   616,
+   362
+  ]
+ },
+ {
+  "id": "tool-chips",
+  "title": "Tool calls",
+  "cat": "Agent",
+  "added": "2026-11-05",
+  "box": [
+   72,
+   102,
+   656,
+   298
+  ]
+ },
+ {
+  "id": "send-stop",
+  "title": "Send and stop",
+  "cat": "Agent",
+  "added": "2026-11-05",
+  "box": [
+   112,
+   112,
+   576,
+   280
+  ]
+ },
+ {
+  "id": "travelling-tooltip",
+  "title": "Travelling tooltip",
+  "cat": "Cursor",
+  "added": "2026-11-05",
+  "box": [
+   72,
+   45,
+   656,
+   414
+  ]
+ }
+]
