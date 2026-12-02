@@ -2,7 +2,7 @@
 
 /**
  * BentoHome — the homepage: a single-screen, NO-SCROLL puzzle of draggable
- * widget windows on a dark canvas, filling the page edge to edge. Lime marks the CTA, the switch, card glows, corner arrows, the name, the Now dot and the globe arcs. Four columns (the work strip, identity, the films, location); each
+ * widget windows on a dark canvas, filling the page edge to edge. Lime marks the CTA, the switch, card glows, corner arrows, the name, the Now dot and the globe arcs. Four columns (identity, the films, location, the work strip); each
  * card's flex-[N] is its share of the column height. Every block names itself
  * top-left (company, project, or widget) except the identity card and the
  * switch. Pointing at a block reflows the board around it (useLiveBento).
@@ -33,7 +33,7 @@ const INTRO =
 const NOW_FILM = { src: "/assets/o2/o2-film-v8.mp4", poster: "/assets/o2/o2-film-v8-still.jpg" };
 const O2_CASE = "/work/o2";
 
-// the work strip (far left on a wide desktop): the other case studies, one
+// the work strip (far right on a wide desktop): the other case studies, one
 // block each. A still at rest; its cover film plays while the block is pointed at
 const WORK = [
   { slug: "liner", company: "Liner", film: "/assets/liner/liner-cover.mp4", poster: "/assets/work/posters/liner.jpg" },
@@ -558,18 +558,6 @@ export function BentoHome() {
             reflow: the pointed-at block's column widens and its row grows,
             the rest give way (see useLiveBento) */}
         <div ref={board} className="grid grid-cols-2 content-start gap-2.5 md:flex md:min-h-0 md:flex-1 md:justify-center md:gap-2.5 md:overflow-hidden">
-          {/* ===== col 0 — the work strip: the other case studies, one block
-              each. Only on a desktop wide enough for four columns; a phone
-              gets them as a 2 × 2 after the films ===== */}
-          <div data-col data-grow="1.7" className="contents md:hidden min-[1360px]:flex min-[1360px]:min-h-0 min-[1360px]:min-w-0 min-[1360px]:flex-[0.62] min-[1360px]:flex-col min-[1360px]:gap-2.5">
-            {WORK.map((w, i) => (
-              <BentoCard key={w.slug} live="grow" label={w.company} headerRight={<CornerArrow href={`/work/${w.slug}`} label={`${w.company} case study`} />} surface="dark" drag={drag} index={10 + i} className="order-5 col-span-1 h-[190px] min-h-0 md:order-none md:h-auto md:flex-1">
-                <Link href={`/work/${w.slug}`} aria-label={`${w.company} case study`} className="absolute inset-0 z-30 block" />
-                <WorkCover film={w.film} poster={w.poster} reduced={reduced} />
-              </BentoCard>
-            ))}
-          </div>
-
           {/* ===== col 1 — the switch · identity (both their own height) ·
               photo · art (the art card only where the column is tall and
               wide enough). The column never gets narrower than the switch. ===== */}
@@ -676,6 +664,18 @@ export function BentoHome() {
             <BentoCard live="grow" label="Journey" surface="dark" drag={drag} index={9} className="order-8 col-span-2 h-[260px] min-h-0 flex-[3] md:order-none md:h-auto">
               <JourneyCarousel reduced={reduced} />
             </BentoCard>
+          </div>
+
+          {/* ===== col 5 — the work strip, far right: the other case studies,
+              one block each. Only on a desktop wide enough for four columns;
+              a phone gets them as a 2 × 2 after the films ===== */}
+          <div data-col data-grow="1.7" className="contents md:hidden min-[1360px]:flex min-[1360px]:min-h-0 min-[1360px]:min-w-0 min-[1360px]:flex-[0.62] min-[1360px]:flex-col min-[1360px]:gap-2.5">
+            {WORK.map((w, i) => (
+              <BentoCard key={w.slug} live="grow" label={w.company} headerRight={<CornerArrow href={`/work/${w.slug}`} label={`${w.company} case study`} />} surface="dark" drag={drag} index={10 + i} className="order-5 col-span-1 h-[190px] min-h-0 md:order-none md:h-auto md:flex-1">
+                <Link href={`/work/${w.slug}`} aria-label={`${w.company} case study`} className="absolute inset-0 z-30 block" />
+                <WorkCover film={w.film} poster={w.poster} reduced={reduced} />
+              </BentoCard>
+            ))}
           </div>
         </div>
       </div>
