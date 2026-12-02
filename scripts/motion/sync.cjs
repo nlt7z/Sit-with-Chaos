@@ -4,9 +4,10 @@
 //
 // Reads ~/Desktop/qbix/motion (data.js = the catalogue, tools/boxes.json = where
 // each piece's content sits in its 800 × 500 tile, exports/ = the films Yuan
-// has downloaded), copies every piece's hover film and thumbnail into
-// public/assets/motion/, and writes app/vibe-coding/motion-pieces.json in the
-// order the Lab page shows them:
+// has downloaded), and writes app/vibe-coding/motion-pieces.json in the order
+// the Lab page shows them (below). A piece that has no high-definition film yet
+// gets the library's small hover film and thumbnail in public/assets/motion/;
+// run `node scripts/motion/films.cjs` afterwards to film the new ones properly.
 //   1. the pieces Yuan has downloaded a film of, latest download first
 //   2. the other dated pieces, newest first
 //   3. the early pieces (no date), in the catalogue's order
@@ -36,6 +37,8 @@ for (const f of fs.readdirSync(path.join(LIB, "exports"))) {
 }
 
 fs.mkdirSync(OUT, { recursive: true });
+const hdList = path.join(__dirname, "hd.txt");
+const HD = new Set(fs.existsSync(hdList) ? fs.readFileSync(hdList, "utf8").split("\n").filter(Boolean) : []);
 const pieces = [];
 items.forEach((it, i) => {
   const film = path.join(LIB, "previews", `${it.id}.mp4`);
@@ -44,8 +47,12 @@ items.forEach((it, i) => {
     console.log("! no film or thumbnail:", it.id);
     return;
   }
-  fs.copyFileSync(film, path.join(OUT, `${it.id}.mp4`));
-  fs.copyFileSync(thumb, path.join(OUT, `${it.id}.jpg`));
+  // a piece filmed in high definition (scripts/motion/films.cjs lists them in hd.txt) keeps that film;
+  // a new piece gets the library's small one until films.cjs is run
+  if (!HD.has(it.id) || !fs.existsSync(path.join(OUT, `${it.id}.mp4`))) {
+    fs.copyFileSync(film, path.join(OUT, `${it.id}.mp4`));
+    fs.copyFileSync(thumb, path.join(OUT, `${it.id}.jpg`));
+  }
   const demo = fs.readFileSync(path.join(LIB, "demos", `${it.id}.html`), "utf8");
   const three = /three(\.min|-plus)\.js/.test(demo);
   const group = downloaded[it.id] ? 1 : three ? 4 : it.added ? 2 : 3;
