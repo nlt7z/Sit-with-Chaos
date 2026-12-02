@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   createContext,
   useCallback,
@@ -14,6 +14,8 @@ import {
 import { createPortal } from "react-dom";
 import { Action } from "@/components/Action";
 import { CaseHero } from "@/components/CaseHero";
+import { Odometer } from "@/components/motion/Odometer";
+import { ScrollLit } from "@/components/motion/ScrollLit";
 import { CaseStudyToc } from "@/components/SectionRail";
 import { EASE, REVEAL, STAGGER } from "@/lib/motion";
 
@@ -969,35 +971,6 @@ function VibeCodingPrototypeGallery() {
   );
 }
 
-function CountUpStat({ value }: { value: string }) {
-  // All hooks run unconditionally; the non-numeric early-out happens only at
-  // render time below, after the hooks (Rules of Hooks).
-  const match = value.match(/^([+]?)(\d+)(.*)$/);
-  const to = match ? parseInt(match[2], 10) : 0;
-  const from = Math.round(to * 0.82);
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
-  const [n, setN] = useState(from);
-
-  useEffect(() => {
-    if (!inView) return;
-    let frame: number;
-    const dur = 700;
-    const start = performance.now();
-    const tick = (ts: number) => {
-      const t = Math.min((ts - start) / dur, 1);
-      setN(Math.round(from + (1 - Math.pow(1 - t, 3)) * (to - from)));
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [inView, to, from]);
-
-  if (!match) return <>{value}</>;
-  const [, prefix, , suffix] = match;
-  return <span ref={ref}>{prefix}{n}{suffix}</span>;
-}
-
 function Section({
   id,
   eyebrow,
@@ -1694,7 +1667,7 @@ function HeroSection() {
       id="intro"
       logo="/assets/logos/alibaba.svg"
       company="Alibaba Cloud"
-      kicker="Qwen Character"
+      kicker="Qwen Character · 2025"
       title="Interactive Showrooms: End-to-End Design"
       intro={
         <p>
@@ -1828,7 +1801,7 @@ export default function CaseStudyContent() {
           <blockquote className="my-16 w-full !max-w-none border-l-2 border-textPrimary pl-7 not-italic md:my-20 md:pl-8">
             <p className="text-[13px] font-medium tracking-[-0.005em] text-textSecondary">How might we</p>
             <p className="mt-4 font-display text-[1.35rem] font-light leading-[1.45] tracking-[-0.02em] text-textPrimary md:text-[1.55rem] md:leading-[1.42]">
-              Make model capabilities <Em>visible</Em>, <Em>testable</Em>, and <Em>trustworthy</Em>, within minutes?
+              <ScrollLit text="Make model capabilities **visible**, **testable**, and **trustworthy**, within minutes?" emClass="font-normal" />
             </p>
           </blockquote>
         </Section>
@@ -2032,7 +2005,7 @@ export default function CaseStudyContent() {
               >
                 <div className="flex min-h-[7.25rem] flex-col justify-end md:min-h-[7.5rem]">
                   <p className="font-display text-[2.5rem] font-light leading-[1.08] tracking-[-0.02em] text-textPrimary md:text-[2.75rem] md:leading-[1.06]">
-                    <CountUpStat value={stat.n} />
+                    <Odometer value={stat.n} />
                   </p>
                 </div>
                 <div className="mt-4 flex min-h-[2.75rem] items-start gap-2 md:min-h-[3rem]">

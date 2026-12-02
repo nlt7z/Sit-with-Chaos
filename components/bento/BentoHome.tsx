@@ -34,12 +34,12 @@ const NOW_FILM = { src: "/assets/o2/o2-film-v8.mp4", poster: "/assets/o2/o2-film
 const O2_CASE = "/work/o2";
 
 // the work strip (far right on a wide desktop): the other case studies, one
-// block each. A still at rest; its cover film plays while the block is pointed at
+// block each, with its year. A still at rest; its cover film plays while the block is pointed at
 const WORK = [
-  { slug: "liner", company: "Liner", film: "/assets/liner/liner-cover.mp4", poster: "/assets/work/posters/liner.jpg" },
-  { slug: "meituan-im", company: "Meituan", film: "/assets/meituan-im/meituan-present/meituan-present-1.mp4", poster: "/assets/work/posters/meituan.jpg" },
-  { slug: "ai-character", company: "Alibaba Cloud", film: "/assets/ai-character/showroom-light-loop.mp4", poster: "/assets/work/posters/alibaba.jpg" },
-  { slug: "tiktok", company: "TikTok", film: "/assets/TikTok/showcase.mp4", poster: "/assets/work/posters/tiktok.jpg" },
+  { slug: "liner", company: "Liner", year: "2026", film: "/assets/liner/liner-cover.mp4", poster: "/assets/work/posters/liner.jpg" },
+  { slug: "meituan-im", company: "Meituan", year: "2025", film: "/assets/meituan-im/meituan-present/meituan-present-1.mp4", poster: "/assets/work/posters/meituan.jpg" },
+  { slug: "ai-character", company: "Alibaba Cloud", year: "2025", film: "/assets/ai-character/showroom-light-loop.mp4", poster: "/assets/work/posters/alibaba.jpg" },
+  { slug: "tiktok", company: "TikTok", year: "2026", film: "/assets/TikTok/showcase.mp4", poster: "/assets/work/posters/tiktok.jpg" },
 ];
 
 // Meituan block hidden from the homepage for now (2026-10-16); flip to restore
@@ -261,6 +261,12 @@ function WorkCover({ film, poster, reduced }: { film: string; poster: string; re
       <img src={poster} alt="" aria-hidden className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${playing ? "opacity-0" : "opacity-100"}`} />
     </div>
   );
+}
+
+/* the year a project was done, in a block's header (the strip's blocks are too
+   narrow for a year and an arrow; the whole block is the link) */
+function YearMark({ year }: { year: string }) {
+  return <span className="text-[13px] font-medium tabular-nums tracking-[-0.005em] text-white/40">{year}</span>;
 }
 
 /* corner ↗ in the card header — neutral grey at rest, fills lime while the
@@ -587,7 +593,7 @@ export function BentoHome() {
               the film to 72% (--press) so Qbix gets the height ===== */}
           <div data-col data-grow="1.25" className="contents md:flex md:min-h-0 md:max-w-[calc((100svh_-_158px)_/_1.125_+_16px)] md:flex-[2.05] md:flex-col md:gap-2.5 md:[container-type:size]">
             {/* qbix — the motion library's reel; the block opens the library */}
-            <BentoCard live="grow" press={0.72} label="Qbix Motion" headerRight={<CornerArrow href={QBIX.href} label="Open Qbix Motion" />} surface="dark" drag={drag} index={3} className="order-4 col-span-2 min-h-0 md:order-none md:flex-1">
+            <BentoCard live="grow" press={0.72} label="Qbix Motion · 2026" headerRight={<CornerArrow href={QBIX.href} label="Open Qbix Motion" />} surface="dark" drag={drag} index={3} className="order-4 col-span-2 min-h-0 md:order-none md:flex-1">
               <a href={QBIX.href} target="_blank" rel="noopener noreferrer" aria-label="Open Qbix Motion in a new tab" className="absolute inset-0 z-30 block" />
               <div className="pointer-events-none relative mx-2 mb-2 aspect-video overflow-hidden rounded-[14px] bg-white md:aspect-auto md:min-h-0 md:flex-1">
                 <InViewVideo src={QBIX.src} poster={QBIX.poster} />
@@ -596,7 +602,7 @@ export function BentoHome() {
 
 
             {/* O2 Tech AI — "right now", the product film; the block opens the case study */}
-            <BentoCard live="fixed" label="O2 Tech AI" headerRight={<CornerArrow href={O2_CASE} label="O2 Tech AI case study" />} surface="dark" drag={drag} index={4} className="order-3 col-span-2 min-h-0 md:order-none md:flex-none">
+            <BentoCard live="fixed" label="O2 Tech AI · 2026" headerRight={<CornerArrow href={O2_CASE} label="O2 Tech AI case study" />} surface="dark" drag={drag} index={4} className="order-3 col-span-2 min-h-0 md:order-none md:flex-none">
               <Link href={O2_CASE} aria-label="O2 Tech AI case study" className="absolute inset-0 z-30 block" />
               <div className="pointer-events-none relative z-20 flex shrink-0 items-baseline gap-2 px-4 pb-2">
                 <span className="relative flex h-1.5 w-1.5 shrink-0 -translate-y-px">
@@ -671,8 +677,8 @@ export function BentoHome() {
               a phone gets them as a 2 × 2 after the films ===== */}
           <div data-col data-grow="1.7" className="contents md:hidden min-[1360px]:flex min-[1360px]:min-h-0 min-[1360px]:min-w-0 min-[1360px]:flex-[0.62] min-[1360px]:flex-col min-[1360px]:gap-2.5">
             {WORK.map((w, i) => (
-              <BentoCard key={w.slug} live="grow" label={w.company} headerRight={<CornerArrow href={`/work/${w.slug}`} label={`${w.company} case study`} />} surface="dark" drag={drag} index={10 + i} className="order-5 col-span-1 h-[190px] min-h-0 md:order-none md:h-auto md:flex-1">
-                <Link href={`/work/${w.slug}`} aria-label={`${w.company} case study`} className="absolute inset-0 z-30 block" />
+              <BentoCard key={w.slug} live="grow" label={w.company} headerRight={<YearMark year={w.year} />} surface="dark" drag={drag} index={10 + i} className="order-5 col-span-1 h-[190px] min-h-0 md:order-none md:h-auto md:flex-1">
+                <Link href={`/work/${w.slug}`} aria-label={`${w.company} case study, ${w.year}`} className="absolute inset-0 z-30 block" />
                 <WorkCover film={w.film} poster={w.poster} reduced={reduced} />
               </BentoCard>
             ))}

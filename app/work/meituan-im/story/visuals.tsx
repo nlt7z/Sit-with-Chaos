@@ -3,6 +3,8 @@
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
 
+import { Marker } from "@/components/motion/Marker";
+
 import { EASE } from "@/lib/motion";
 
 /**
@@ -31,13 +33,9 @@ export function Rich({ text, dark = false }: { text: string; dark?: boolean }) {
           {li > 0 ? <br /> : null}
           {line.split(/(==[^=]+==|\*\*[^*]+\*\*)/g).map((seg, i) =>
             seg.startsWith("==") ? (
-              <span
-                key={i}
-                className="rounded-[3px] px-[0.2em] [-webkit-box-decoration-break:clone] [box-decoration-break:clone]"
-                style={{ background: MT.accent, color: MT.accentInk }}
-              >
+              <Marker key={i} bar={MT.accent} ink={MT.accentInk}>
                 {seg.slice(2, -2)}
-              </span>
+              </Marker>
             ) : seg.startsWith("**") ? (
               <span key={i} className={dark ? "text-white" : "text-textPrimary"}>
                 {seg.slice(2, -2)}
@@ -257,34 +255,6 @@ export function Embed({
       </div>
       {caption ? <Caption>{caption}</Caption> : null}
     </figure>
-  );
-}
-
-// ─── Count-up (starts when on screen) ────────────────────────────────────────
-
-export function CountUp({ to, format = (n) => String(Math.round(n)), prefix = "", suffix = "" }: { to: number; format?: (n: number) => string; prefix?: string; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
-  const reduced = useReducedMotion();
-  const [v, setV] = useState(reduced ? to : 0);
-  useEffect(() => {
-    if (!inView || reduced) return;
-    let raf = 0;
-    const t0 = performance.now();
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - t0) / 1100);
-      setV(to * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, reduced, to]);
-  return (
-    <span ref={ref}>
-      {prefix}
-      {format(v)}
-      {suffix}
-    </span>
   );
 }
 

@@ -9,11 +9,14 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import Image from "next/image";
-import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { CaseStudyToc } from "@/components/SectionRail";
 import { CaseHero } from "@/components/CaseHero";
 import { Reveal } from "@/components/Reveal";
 import { EASE } from "@/lib/motion";
+import { CompareSlider } from "@/components/motion/CompareSlider";
+import { Odometer } from "@/components/motion/Odometer";
+import { ScrollLit } from "@/components/motion/ScrollLit";
 
 // one curve site-wide (lib/motion); the aliases keep the call sites readable
 const easePremium = EASE;
@@ -362,166 +365,31 @@ function TaskSuccessEvaluation() {
   );
 }
 
-/** 2-column figure grid in this case study — Design, Flow, etc. */
-const STUDIO_ENGINE_GRID_2COL_SIZES = "(max-width: 768px) 100vw, (max-width: 1200px) 46vw, 560px";
-
-/** From md up, pair height to the shorter screen; the taller scrolls inside the MacBook. */
-function usePairedScreenCap() {
-  const innerA = useRef<HTMLDivElement | null>(null);
-  const innerB = useRef<HTMLDivElement | null>(null);
-  const [pairCapPx, setPairCapPx] = useState<number | null>(null);
-
-  const measure = useCallback(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    if (!mq.matches) {
-      setPairCapPx(null);
-      return;
-    }
-    const a = innerA.current;
-    const b = innerB.current;
-    if (!a || !b) return;
-    const h1 = a.getBoundingClientRect().height;
-    const h2 = b.getBoundingClientRect().height;
-    if (h1 <= 0 || h2 <= 0) return;
-    const next = Math.round(Math.min(h1, h2));
-    setPairCapPx((prev) => (prev === next ? prev : next));
-  }, []);
-
-  const scheduleMeasure = useCallback(() => {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(measure);
-    });
-  }, [measure]);
-
-  useLayoutEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const ro = new ResizeObserver(scheduleMeasure);
-    if (innerA.current) ro.observe(innerA.current);
-    if (innerB.current) ro.observe(innerB.current);
-    mq.addEventListener("change", measure);
-    window.addEventListener("resize", measure);
-    scheduleMeasure();
-
-    return () => {
-      ro.disconnect();
-      mq.removeEventListener("change", measure);
-      window.removeEventListener("resize", measure);
-    };
-  }, [measure, scheduleMeasure]);
-
-  return { innerA, innerB, pairCapPx, remeasure: scheduleMeasure };
-}
-
-/** Paired images with synced heights (md+). Optional MacBook-style frame or plain card. */
-function FlowMacBookPair({
-  leftSrc,
-  leftAlt,
-  rightSrc,
-  rightAlt,
-  caption,
-  leftCaption,
-  rightCaption,
-  callout,
-  mediaRevealDelay = 0,
-  imageWidth = 1100,
-  imageHeight = 780,
-  deviceFrame = true,
+/* A decision's before and after in one frame (Qbix Motion's Compare slider):
+   drag the line across. Each picture is shown whole on its own ground, and
+   the two captions sit under the side they describe. */
+function BeforeAfter({
+  before,
+  beforeAlt,
+  after,
+  afterAlt,
+  beforeCaption,
+  afterCaption,
 }: {
-  leftSrc: string;
-  leftAlt: string;
-  rightSrc: string;
-  rightAlt: string;
-  /** Centered below the full row (e.g. Flow section). */
-  caption?: string;
-  /** Label under the left image (e.g. Before). */
-  leftCaption?: string;
-  /** Label under the right image (e.g. After). */
-  rightCaption?: string;
-  /** Short delta stat shown above the pair, e.g. "4 screens → 1 panel". */
-  callout?: string;
-  mediaRevealDelay?: number;
-  imageWidth?: number;
-  imageHeight?: number;
-  /** When false, no tablet frame — simple rounded card (e.g. Solutions comparisons). */
-  deviceFrame?: boolean;
+  before: string;
+  beforeAlt: string;
+  after: string;
+  afterAlt: string;
+  beforeCaption: string;
+  afterCaption: string;
 }) {
-  const reduce = useReducedMotion();
-  const { innerA, innerB, pairCapPx, remeasure } = usePairedScreenCap();
-  const figureHover = reduce ? undefined : { y: -3 };
-
-  const columnLabelClass =
-    "mt-4 text-left text-sm text-textSecondary md:text-[15px]";
-
-  const frameInnerClass =
-    "min-h-0 overflow-y-auto overflow-x-hidden overscroll-y-contain bg-[#0a0a0b]";
-
-  const plainInnerClass = (src: string) =>
-    src.toLowerCase().endsWith(".png")
-      ? "min-h-0 overflow-y-auto overflow-x-hidden overscroll-y-contain bg-transparent shadow-[0_2px_28px_-16px_rgba(0,0,0,0.05)] ring-1 ring-black/[0.06]"
-      : "min-h-0 overflow-y-auto overflow-x-hidden overscroll-y-contain bg-white shadow-[0_2px_28px_-16px_rgba(0,0,0,0.05)] ring-1 ring-black/[0.05]";
-
-  function pairColumn(
-    innerRef: React.RefObject<HTMLDivElement | null>,
-    src: string,
-    alt: string,
-  ) {
-    const scroll = (
-      <div
-        className={deviceFrame ? frameInnerClass : plainInnerClass(src)}
-        style={
-          pairCapPx != null
-            ? { height: pairCapPx, maxHeight: pairCapPx, minHeight: 0 }
-            : undefined
-        }
-      >
-        <div ref={innerRef as React.RefObject<HTMLDivElement>} className="relative w-full">
-          <Image
-            src={src}
-            alt={alt}
-            width={imageWidth}
-            height={imageHeight}
-            sizes={STUDIO_ENGINE_GRID_2COL_SIZES}
-            className="h-auto w-full object-contain transition-transform duration-700 ease-portfolio group-hover:scale-[1.02]"
-            onLoadingComplete={remeasure}
-          />
-        </div>
-      </div>
-    );
-    return deviceFrame ? <MacBookFrame>{scroll}</MacBookFrame> : scroll;
-  }
-
   return (
-    <Reveal delay={mediaRevealDelay}>
-      {callout ? (
-        <div className="mb-7 flex items-center gap-3">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[13px] font-medium tracking-[-0.005em] text-textSecondary">
-            {callout}
-          </span>
-        </div>
-      ) : null}
-      <div className="grid items-stretch gap-8 md:grid-cols-2 md:gap-10">
-        <motion.div
-          className="group flex h-full min-h-0 flex-col"
-          initial={false}
-          whileHover={figureHover}
-          transition={{ duration: 0.55, ease: easePremium }}
-        >
-          <div className="min-h-0 flex-1">{pairColumn(innerA, leftSrc, leftAlt)}</div>
-          {leftCaption ? <p className={columnLabelClass}>{leftCaption}</p> : null}
-        </motion.div>
-        <motion.div
-          className="group flex h-full min-h-0 flex-col"
-          initial={false}
-          whileHover={figureHover}
-          transition={{ duration: 0.55, ease: easePremium }}
-        >
-          <div className="min-h-0 flex-1">{pairColumn(innerB, rightSrc, rightAlt)}</div>
-          {rightCaption ? <p className={columnLabelClass}>{rightCaption}</p> : null}
-        </motion.div>
+    <Reveal>
+      <CompareSlider before={before} beforeAlt={beforeAlt} after={after} afterAlt={afterAlt} />
+      <div className="mt-5 grid gap-3 text-sm text-textSecondary md:grid-cols-2 md:gap-10 md:text-[15px]">
+        <p>{beforeCaption}</p>
+        <p className="md:text-right">{afterCaption}</p>
       </div>
-      {caption ? (
-        <p className="mt-6 text-sm text-textSecondary md:text-[15px]">{caption}</p>
-      ) : null}
     </Reveal>
   );
 }
@@ -701,7 +569,7 @@ export default function StudioEngineCaseStudy() {
       <CaseHero
         logo="/assets/work/logos/studioengine.png"
         company="StudioEngine"
-        kicker="VP Genie"
+        kicker="VP Genie · 2025"
         title="Designing Control Into AI Video Creation"
         intro={
           <p>
@@ -763,8 +631,7 @@ export default function StudioEngineCaseStudy() {
               <div className="max-w-[42rem]">
                 <p className="text-[13px] font-medium tracking-[-0.005em] text-textSecondary">HMW</p>
                 <p className="mt-4 font-display text-[clamp(1.5rem,3.6vw,2.125rem)] font-light leading-[1.1] tracking-[-0.03em] text-textPrimary">
-                  How might Studio Engine.ai Gen-2 serve both professionals and emerging creators, and
-                  convert free users to paid?
+                  <ScrollLit text="How might Studio Engine.ai Gen-2 serve both professionals and emerging creators, and convert free users to paid?" />
                 </p>
               </div>
             </div>
@@ -803,7 +670,9 @@ export default function StudioEngineCaseStudy() {
                   <p className="mt-2 text-[13px] leading-snug text-textSecondary">
                     Script generation: manageable
                   </p>
-                  <p className="mt-3 text-[13px] font-medium tracking-[-0.005em] text-textSecondary">5 / 6 completed</p>
+                  <p className="mt-3 text-[13px] font-medium tracking-[-0.005em] text-textSecondary">
+                    <Odometer value="5 / 6 completed" />
+                  </p>
                 </div>
               </div>
 
@@ -833,11 +702,15 @@ export default function StudioEngineCaseStudy() {
                   </p>
                   <div className="mt-4 grid grid-cols-2 gap-3 border-t border-black/[0.05] pt-4">
                     <div>
-                      <p className="font-mono text-[20px] leading-none text-textPrimary">2 / 6</p>
+                      <p className="font-mono text-[20px] leading-none text-textPrimary">
+                        <Odometer value="2 / 6" />
+                      </p>
                       <p className="mt-1 text-[11px] text-textSecondary/65">completed character edit</p>
                     </div>
                     <div>
-                      <p className="font-mono text-[20px] leading-none text-textPrimary">3 / 6</p>
+                      <p className="font-mono text-[20px] leading-none text-textPrimary">
+                        <Odometer value="3 / 6" />
+                      </p>
                       <p className="mt-1 text-[11px] text-textSecondary/65">completed location edit</p>
                     </div>
                   </div>
@@ -881,7 +754,9 @@ export default function StudioEngineCaseStudy() {
                   <p className="mt-2 text-[13px] leading-snug text-textSecondary">
                     Storyboard: friction but functional
                   </p>
-                  <p className="mt-3 text-[13px] font-medium tracking-[-0.005em] text-textSecondary">4 – 5 / 6 completed</p>
+                  <p className="mt-3 text-[13px] font-medium tracking-[-0.005em] text-textSecondary">
+                    <Odometer value="4 – 5 / 6 completed" />
+                  </p>
                 </div>
               </div>
 
@@ -1028,15 +903,13 @@ export default function StudioEngineCaseStudy() {
 
           <Reveal className="mt-24 md:mt-32" delay={0.05}>
             <div className="mt-14">
-              <FlowMacBookPair
-                leftSrc="/assets/studio-engine/problem1.jpg"
-                leftAlt="Before state: one output per generation"
-                rightSrc="/assets/studio-engine/solution-1-1.jpg"
-                rightAlt="After state: multi-option visual selection"
-                leftCaption="Before: one output per generation. Accept or restart."
-                rightCaption="After: 3 variations at once. Pick, iterate, or save to history."
-                imageWidth={1000}
-                imageHeight={720}
+              <BeforeAfter
+                before="/assets/studio-engine/problem1.jpg"
+                beforeAlt="Before state: one output per generation"
+                after="/assets/studio-engine/solution-1-1.jpg"
+                afterAlt="After state: multi-option visual selection"
+                beforeCaption="Before: one output per generation. Accept or restart."
+                afterCaption="After: 3 variations at once. Pick, iterate, or save to history."
               />
             </div>
           </Reveal>
@@ -1057,16 +930,13 @@ export default function StudioEngineCaseStudy() {
               attr="P4, after losing a preferred generation"
             />
             <div className="mt-14">
-              <FlowMacBookPair
-                leftSrc="/assets/studio-engine/problem-2-1.png"
-                leftAlt="Problem: lost previous version after regenerate"
-                rightSrc="/assets/studio-engine/solution-2.jpg"
-                rightAlt="Solution: revision trail and recovery"
-                leftCaption="Before: regeneration overwrote previous work with no way back."
-                rightCaption="After: every generation is saved. Return, compare, or recover at any point."
-                imageWidth={1000}
-                imageHeight={700}
-                deviceFrame={false}
+              <BeforeAfter
+                before="/assets/studio-engine/problem-2-1.png"
+                beforeAlt="Problem: lost previous version after regenerate"
+                after="/assets/studio-engine/solution-2.jpg"
+                afterAlt="Solution: revision trail and recovery"
+                beforeCaption="Before: regeneration overwrote previous work with no way back."
+                afterCaption="After: every generation is saved. Return, compare, or recover at any point."
               />
             </div>
           </Reveal>
@@ -1083,16 +953,13 @@ export default function StudioEngineCaseStudy() {
               </p>
             </Prose>
             <div className="mt-14">
-              <FlowMacBookPair
-                leftSrc="/assets/studio-engine/problem-3.png"
-                leftAlt="Problem: fragmented editing across pages"
-                rightSrc="/assets/studio-engine/edit-after.jpg"
-                rightAlt="Solution: consolidated editing panel"
-                leftCaption="Before: visual editing was split across multiple pages."
-                rightCaption="After: generation, inpainting, references, and history live in one workspace."
-                imageWidth={1000}
-                imageHeight={700}
-                deviceFrame={false}
+              <BeforeAfter
+                before="/assets/studio-engine/problem-3.png"
+                beforeAlt="Problem: fragmented editing across pages"
+                after="/assets/studio-engine/edit-after.jpg"
+                afterAlt="Solution: consolidated editing panel"
+                beforeCaption="Before: visual editing was split across multiple pages."
+                afterCaption="After: generation, inpainting, references, and history live in one workspace."
               />
             </div>
           </Reveal>

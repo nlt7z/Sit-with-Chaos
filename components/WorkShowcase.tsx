@@ -5,7 +5,7 @@
  * the Linear pattern: the three lead projects each get a full-width feature
  * (product media large, dissolving into the canvas at the bottom, with the
  * company, project name and one intro line set over the fade); the last two
- * sit side by side as smaller features. No tags, no dates.
+ * sit side by side as smaller features. No tags; the year sits beside the company.
  *
  * Videos carry a poster frame, load only near the viewport, and play only
  * while on screen. Hover: a cursor-following lime arrow and a slow media push.
@@ -25,6 +25,8 @@ type Media = { kind: "video"; src: string; poster: string } | { kind: "image"; s
 type Project = {
   slug: string;
   company: string;
+  /** when the work was done */
+  year: string;
   /** square brand mark shown before the company name (rendered white) */
   logo: string;
   name: string;
@@ -38,6 +40,7 @@ const FEATURES: Project[] = [
   {
     slug: "liner",
     company: "Liner",
+    year: "2026",
     logo: "/assets/logos/liner.png",
     name: "Research + designed AI-native co-research for 10M+ academic users",
     intro: "Led end-to-end research and design for an AI-native collaborative research experience where people collect sources, discuss, and co-write together.",
@@ -47,6 +50,7 @@ const FEATURES: Project[] = [
   {
     slug: "meituan-im",
     company: "Meituan",
+    year: "2025",
     logo: "/assets/work/logos/meituan.png",
     name: "0→1 in-message quotation system on a 770M-user platform",
     intro: "Led the 0-to-1 design of an in-message quotation system on a platform with 770M+ annual transacting users and 14.5M active merchants.",
@@ -56,6 +60,7 @@ const FEATURES: Project[] = [
   {
     slug: "ai-character",
     company: "Alibaba Cloud",
+    year: "2025",
     logo: "/assets/logos/alibaba.svg",
     name: "Shipped Qwen Character's Interactive Showrooms MVP",
     intro: "0→1 MVP feature for Qwen Character LLM, serving millions of enterprise customers.",
@@ -68,6 +73,7 @@ const PAIR: Project[] = [
   {
     slug: "tiktok",
     company: "TikTok",
+    year: "2026",
     logo: "/assets/work/logos/tiktok.svg",
     name: "Redesigned how friends' shared videos surface in a Shared with You feed",
     intro: "Self-initiated product case study: turning the DM inbox of friend-shared videos into a scrollable Shared Feed with one-tap Smart Reactions and reply-value ranking.",
@@ -77,6 +83,7 @@ const PAIR: Project[] = [
   {
     slug: "studio-engine",
     company: "StudioEngine",
+    year: "2025",
     logo: "/assets/work/logos/studioengine.png",
     name: "Rebuilt a GenAI video app into a 4-stage creative workspace",
     intro: "Restructured a Gen-2 web app from a single-step generator into a four-stage creative workspace creators actually iterate in.",
@@ -203,6 +210,7 @@ function Feature({ project, reduced }: { project: Project; reduced: boolean }) {
           <p className="flex items-center gap-2.5 text-[13px] font-medium tracking-[-0.005em] text-white/70">
             <BrandMark src={project.logo} />
             {project.company}
+            <span className="text-white/45">· {project.year}</span>
           </p>
           <h2 className="mt-3 font-display text-[clamp(1.35rem,1.85vw,1.8rem)] font-light leading-[1.15] tracking-[-0.015em] text-white">
             {project.name}
@@ -239,6 +247,7 @@ function Tile({ project, reduced, delay }: { project: Project; reduced: boolean;
           <p className="flex items-center gap-2.5 text-[13px] font-medium tracking-[-0.005em] text-white/70">
             <BrandMark src={project.logo} />
             {project.company}
+            <span className="text-white/45">· {project.year}</span>
           </p>
           <h3 className="mt-2.5 font-display text-[clamp(1.15rem,1.45vw,1.4rem)] font-light leading-[1.2] tracking-[-0.01em] text-white">
             {project.name}

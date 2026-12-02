@@ -4,11 +4,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import { type ReactNode, useState } from "react";
 
 import { Action } from "@/components/Action";
+import { Odometer } from "@/components/motion/Odometer";
+import { ScrollLit } from "@/components/motion/ScrollLit";
 import { Reveal } from "@/components/Reveal";
 import { EASE } from "@/lib/motion";
 
 import { COPY, EXPIRED_IDX, STATE_FLOWS, TXN } from "./copy";
-import { CountUp, Embed, MT, Phone, Rich, Shot, Swimlane, plain } from "./visuals";
+import { Embed, MT, Phone, Rich, Shot, Swimlane, plain } from "./visuals";
 
 /**
  * The Meituan case study, page by page in the order of the presentation deck:
@@ -157,13 +159,13 @@ function Context() {
             <img src="/assets/meituan-im/meituan-logo.png" alt="Meituan" className="h-6 w-auto object-contain" />
             <div>
               <p className="font-display text-[2rem] font-light leading-none tabular-nums text-textPrimary">
-                <CountUp to={770} suffix="M+" />
+                <Odometer value="770M+" />
               </p>
               <p className="mt-2 text-[13px] font-medium tracking-[-0.005em] text-textSecondary">Annual users</p>
             </div>
             <div>
               <p className="font-display text-[2rem] font-light leading-none tabular-nums text-textPrimary">
-                <CountUp to={14.5} format={(n) => n.toFixed(1)} suffix="M" />
+                <Odometer value="14.5M" />
               </p>
               <p className="mt-2 text-[13px] font-medium tracking-[-0.005em] text-textSecondary">Merchants</p>
             </div>
@@ -190,11 +192,10 @@ function Voice() {
         <Reveal>
           <Eye dark>{c.eye}</Eye>
           <div className="mt-8 max-w-[52rem] space-y-1 font-display text-[clamp(1.4rem,2.4vw,2rem)] font-light leading-[1.6] text-white/90">
-            {[c.l1, c.l2, c.l3].map((l) => (
-              <p key={l}>
-                <Rich text={l} dark />
-              </p>
-            ))}
+            {/* the three lines are read at the speed of the scroll; the last phrase is marked when the reading gets there */}
+            <p>
+              <ScrollLit text={[c.l1, c.l2, c.l3]} emClass="text-white" bar={MT.accent} ink={MT.accentInk} />
+            </p>
           </div>
           <p className="mt-10 text-[13px] font-medium tracking-[-0.005em] text-white/60">{c.src}</p>
         </Reveal>
@@ -595,10 +596,10 @@ function Impact() {
     { cat: "Drain clearing", before: "17%", after: "22%", lift: "+29.4% relative" },
   ];
   const stats = [
-    { v: <CountUp to={1.3} format={(n) => n.toFixed(1)} suffix="×" />, d: c.s1, key: true },
-    { v: <CountUp to={0.5} format={(n) => n.toFixed(1)} prefix="+" suffix="pp" />, d: c.s2 },
-    { v: <CountUp to={2000} prefix="~" />, d: c.s3 },
-    { v: <CountUp to={50} prefix="−" suffix="%" />, d: c.s4 },
+    { v: <Odometer value="1.3×" />, d: c.s1, key: true },
+    { v: <Odometer value="+0.5pp" />, d: c.s2 },
+    { v: <Odometer value="~2000" />, d: c.s3 },
+    { v: <Odometer value="−50%" />, d: c.s4 },
   ];
   return (
     <section id="results" data-surface="dark" className="flex items-center bg-[#0a0b0c] py-24 md:py-28 lg:min-h-[78vh]">

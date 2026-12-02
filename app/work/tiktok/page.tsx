@@ -26,7 +26,7 @@ export default function TikTokCaseStudyPage() {
   return (
     <div className="min-h-screen bg-white">
       <SideRail active="work" tone="auto" />
-      <CaseHero logo="/assets/work/logos/tiktok.svg" company="TikTok" kicker="Product case study" title="Shared with You">
+      <CaseHero logo="/assets/work/logos/tiktok.svg" company="TikTok" kicker="Product case study · 2026" title="Shared with You">
         <div className="overflow-hidden rounded-[14px] bg-black ring-1 ring-white/10">
           <video
             src="/assets/TikTok/showcase.mp4"

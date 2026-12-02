@@ -5,6 +5,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Reveal } from "@/components/Reveal";
 import { Action } from "@/components/Action";
 import { CaseHero } from "@/components/CaseHero";
+import { Odometer } from "@/components/motion/Odometer";
+import { ScrollLit } from "@/components/motion/ScrollLit";
+import { SpotTour, type TourStep } from "@/components/motion/SpotTour";
 import { CaseStudyToc } from "@/components/SectionRail";
 
 
@@ -411,6 +414,15 @@ const CHAT_PLANS = [
   },
 ] as const;
 
+// where each part sits on the 1160 × 725 picture of the final build
+const FINAL_TOUR: TourStep[] = [
+  { label: "Citation", rect: [70, 334, 496, 70] },
+  { label: "Comments", rect: [70, 512, 496, 52] },
+  { label: "Authors", rect: [70, 446, 496, 52] },
+  { label: "Focus", rect: [996, 55, 148, 30] },
+  { label: "Share-to-group", rect: [894, 96, 252, 346] },
+];
+
 const USABILITY_STATS = [
   ["14+", "Participants, UW master’s students across a range of academic research experience."],
   ["3 yr+", "Average research experience, in academia and professional practice."],
@@ -629,6 +641,7 @@ export default function LinerScholarCaseStudy() {
       <CaseHero
         logo="/assets/logos/liner.png"
         company="Liner AI"
+        kicker="2026"
         title="Collaborative deep-research workflow"
         intro={
           <>
@@ -814,8 +827,7 @@ export default function LinerScholarCaseStudy() {
           <Reveal>
             <Kicker>The question</Kicker>
             <p className="mt-6 max-w-4xl border-l-2 border-black/15 pl-5 font-display text-[1.7rem] font-light leading-[1.3] text-textPrimary md:text-[2.1rem]">
-              How might AI research tools support private, exploratory thinking while enabling transparent, accountable
-              team collaboration?
+              <ScrollLit text="How might AI research tools support private, exploratory thinking while enabling transparent, accountable team collaboration?" />
             </p>
           </Reveal>
         </section>
@@ -925,7 +937,9 @@ export default function LinerScholarCaseStudy() {
                       <dl className="mt-4 grid gap-6 border-t border-black/[0.08] pt-6 sm:grid-cols-3 sm:gap-8">
                         {USABILITY_STATS.map(([n, t]) => (
                           <div key={n}>
-                            <dt className="font-display text-[1.9rem] font-light leading-none text-textPrimary">{n}</dt>
+                            <dt className="font-display text-[1.9rem] font-light leading-none text-textPrimary">
+                              <Odometer value={n} />
+                            </dt>
                             <dd className="mt-2 text-[14px] leading-[1.5] text-textSecondary">{t}</dd>
                           </div>
                         ))}
@@ -997,29 +1011,16 @@ export default function LinerScholarCaseStudy() {
 
           {/* the money shot — the whole system in one frame, before we walk it stage by stage */}
           <Reveal delay={0.03}>
-            <figure className="mt-2">
-              <div className="overflow-hidden rounded-[14px] bg-white ring-1 ring-black/[0.08] shadow-[0_40px_100px_-50px_rgba(0,0,0,0.25)]">
-                <Image
-                  src="/assets/liner/ideation/v4-final.png"
-                  alt="The final build in one screen: the editor with live citations and margin comments, an author tag on the text, and the private AI chat beside the Group Chat of reviewed knowledge cards."
-                  width={1160}
-                  height={725}
-                  priority
-                  className="h-auto w-full"
-                />
-              </div>
-              <figcaption className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 text-[13px] font-medium tracking-[-0.005em] text-textSecondary">
-                <span className="text-textPrimary">Everything composed:</span>
-                {["Citation", "Comments", "Authors", "Focus", "Share-to-group"].map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-full border border-black/10 bg-black/[0.03] px-2.5 py-1 text-textPrimary"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </figcaption>
-            </figure>
+            {/* the light walks the five parts named under the picture */}
+            <SpotTour
+              src="/assets/liner/ideation/v4-final.png"
+              alt="The final build in one screen: the editor with live citations and margin comments, an author tag on the text, and the private AI chat beside the Group Chat of reviewed knowledge cards."
+              width={1160}
+              height={725}
+              priority
+              lead="Everything composed:"
+              steps={FINAL_TOUR}
+            />
           </Reveal>
 
           <Reveal delay={0.04}>
@@ -1100,7 +1101,9 @@ export default function LinerScholarCaseStudy() {
                 ["Capstone Award", "Section A", "Jury recognition for feature integration and platform evolution with AI."],
               ] as const).map(([v, label, text]) => (
                 <div key={label}>
-                  <dt className="font-display text-[1.7rem] font-light leading-[1.05] tracking-[-0.01em] text-textPrimary">{v}</dt>
+                  <dt className="font-display text-[1.7rem] font-light leading-[1.05] tracking-[-0.01em] text-textPrimary">
+                    <Odometer value={v} />
+                  </dt>
                   <dd className="mt-2.5">
                     <p className="text-[13px] font-medium tracking-[-0.005em] text-textSecondary">{label}</p>
                     <p className="mt-1.5 text-[14px] leading-[1.5] text-textSecondary/80">{text}</p>
