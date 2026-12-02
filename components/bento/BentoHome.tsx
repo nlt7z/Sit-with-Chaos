@@ -27,9 +27,10 @@ const BRAND_TAGS = ["Product Thinking", "Visual Craft", "Curiosity"];
 const INTRO =
   "Painting taught me to see what a system wants to become before it knows itself. Ten years across canvas, spatial design, and digital products turned that instinct into a method.";
 
-// the "now" block: the O2 × Flex film (flex-full-v11d; muted, captions in the
-// picture, loops while on screen); the block opens the O2 case study
-const NOW_FILM = { src: "/assets/o2/o2-flex-film-v11d.mp4", poster: "/assets/o2/o2-flex-film-v11d-still.jpg" };
+// the "now" block: the O2 product film (o2-full-film-v8, muted, captions in
+// the picture, loops while on screen); the block opens the O2 case study,
+// where it plays with sound
+const NOW_FILM = { src: "/assets/o2/o2-film-v8.mp4", poster: "/assets/o2/o2-film-v8-still.jpg" };
 const O2_CASE = "/work/o2";
 
 // Meituan block hidden from the homepage for now (2026-10-16); flip to restore
@@ -41,10 +42,6 @@ const MEITUAN_PROTOTYPE = "/assets/meituan-im/Revised%20Repair%20Flow.html#flow=
 // (photo lift, pointer morph, blur edge, lift menu, card to page, rank drag,
 // corner float, detent dial, weight field, passkey sign-in, context compact)
 const QBIX = { href: "https://qbix.space/motion", src: "/assets/work/qbix-motion-reel.mp4", poster: "/assets/work/qbix-motion-reel-still.jpg" };
-
-// the O2 product film (o2-full-film-v8, muted); the block opens the O2 case
-// study, where it plays with sound
-const PRODUCT_FILM = { src: "/assets/o2/o2-film-v8.mp4", poster: "/assets/o2/o2-film-v8-still.jpg" };
 
 
 /* True below the `md` breakpoint. Layout is handled in CSS; this only gates
@@ -552,7 +549,7 @@ export function BentoHome() {
             </BentoCard>
 
 
-            {/* O2 Tech AI — "right now", the Flex film; the block opens the case study */}
+            {/* O2 Tech AI — "right now", the product film; the block opens the case study */}
             <BentoCard live="fixed" label="O2 Tech AI" headerRight={<CornerArrow href={O2_CASE} label="O2 Tech AI case study" />} surface="dark" drag={drag} index={4} className="order-3 col-span-2 min-h-0 md:order-none md:flex-none">
               <Link href={O2_CASE} aria-label="O2 Tech AI case study" className="absolute inset-0 z-30 block" />
               <div className="pointer-events-none relative z-20 flex shrink-0 items-baseline gap-2 px-4 pb-2">
@@ -609,17 +606,8 @@ export function BentoHome() {
           </div>
           ) : null}
 
-          {/* ===== col 4 — O2 product film(2.2, about 16:10 at rest) · location
-              globe(4) · journey(3) ===== */}
+          {/* ===== col 4 — location globe(4) · journey(3) ===== */}
           <div data-col data-grow="1.5" className="contents md:flex md:min-h-0 md:max-w-[clamp(280px,19vw,370px)] md:flex-[0.9] md:flex-col md:gap-2.5">
-            {/* the O2 product film; the block opens the case study */}
-            <BentoCard live="grow" label="O2 Product film" headerRight={<CornerArrow href={O2_CASE} label="O2 Tech AI case study" />} surface="dark" drag={drag} index={7} className="order-5 col-span-2 min-h-0 md:order-none md:flex-[2.2]">
-              <Link href={O2_CASE} aria-label="O2 Tech AI case study" className="absolute inset-0 z-30 block" />
-              <div className="pointer-events-none relative mx-2 mb-2 aspect-video overflow-hidden rounded-[14px] bg-[#141416] md:aspect-auto md:min-h-0 md:flex-1">
-                <InViewVideo src={PRODUCT_FILM.src} poster={PRODUCT_FILM.poster} />
-              </div>
-            </BentoCard>
-
             <BentoCard live="grow" label="Location" surface="dark" drag={drag} index={2} className="order-7 col-span-2 h-[280px] min-h-0 flex-[4] md:order-none md:h-auto">
               {/* a side card: the globe sits back a little, full strength on hover */}
               <div className="relative min-h-0 flex-1 opacity-70 transition-opacity duration-300 group-hover:opacity-100">
