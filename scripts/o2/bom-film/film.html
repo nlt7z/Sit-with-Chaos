@@ -1,0 +1,122 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>O2 BOM V2 film</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap">
+<style>
+  /* One 1920 × 1080 stage. The film is a pure function of the frame number: window.renderFrame(f)
+     puts every layer where frame f needs it and resolves once its pictures are decoded. */
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Geist", -apple-system, "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; }
+  #ground { position: absolute; inset: 0; }
+  /* the landing page, edge to edge */
+  #bleed { position: absolute; inset: 0; }
+  #bleed img { position: absolute; left: 0; top: 50%; width: 1920px; height: 1200px; margin-top: -600px; transform-origin: 50% 50%; }
+  /* the product in a window: 1500 wide at zoom 1, its picture 2880 × 1756 (sharp up to about 1.9x) */
+  #wrap { position: absolute; left: 0; top: 0; width: 1500px; height: 915px; transform-origin: 0 0; filter: drop-shadow(0 30px 50px rgba(20, 40, 30, 0.2)); will-change: transform; }
+  #win { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; background: #fff; }
+  #win img { display: block; width: 100%; height: 100%; }
+  /* the line under the picture, in the product's own words */
+  #cap { position: absolute; left: 0; right: 0; bottom: 64px; display: flex; justify-content: center; }
+  #cap span { display: inline-block; padding: 14px 24px 15px; border-radius: 14px; background: rgba(27, 31, 33, 0.94); color: #fff; font: 500 29px/1.2 "Geist", sans-serif; letter-spacing: -0.01em; white-space: nowrap; }
+  /* the last card */
+  #end { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 34px; color: #f5f5f7; }
+  #end .row { overflow: hidden; }
+  #end img { display: block; width: 132px; filter: brightness(0) invert(1); }
+  #end h1 { margin: 0; font: 300 64px/1.12 "Geist", sans-serif; letter-spacing: -0.035em; text-align: center; }
+  #end p { margin: 0; font: 400 26px/1 "Geist", sans-serif; color: #a1a1a6; letter-spacing: -0.01em; }
+</style>
+<div id="stage">
+  <div id="ground"></div>
+  <div id="bleed"><img id="bleedImg" alt=""></div>
+  <div id="wrap"><div id="win"><img id="winImg" alt=""></div></div>
+  <div id="cap"><span id="capText"></span></div>
+  <div id="end">
+    <div class="row"><img id="logo" src="o2.svg" alt=""></div>
+    <div class="row"><h1 id="endLine">From a list of parts<br>to a plan of action.</h1></div>
+    <div class="row"><p id="endSub">BOM V2</p></div>
+  </div>
+</div>
+<script>
+const FPS = 30;
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = (p) => { p = clamp(p); return p * p * p * (p * (p * 6 - 15) + 10); };
+const expo = (p) => { p = clamp(p); return p === 1 ? 1 : 1 - Math.pow(2, -10 * p); };
+const lerp = (a, b, p) => a + (b - a) * p;
+const pad = (n) => String(n).padStart(4, "0");
+const pic = (name, i) => `f/${name}_${pad(i)}.jpg`;
+// frame i of a sequence of `count`, eased from local frame `a` to `b`
+const run = (t, a, b, count) => 1 + Math.round(smooth((t - a) / (b - a)) * (count - 1));
+
+const WIN = { w: 1500, h: 915 };
+/* the camera on the product window: `z` is the zoom, (fx, fy) the point of the picture (0 … 1) that sits
+   at the middle of the stage, lifted a little to leave room for the caption */
+function camera(z, fx, fy) {
+  const x = 960 - fx * WIN.w * z, y = 500 - fy * WIN.h * z;
+  $("wrap").style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${z.toFixed(4)})`;
+}
+const mix = (A, B, p) => camera(lerp(A[0], B[0], p), lerp(A[1], B[1], p), lerp(A[2], B[2], p));
+
+// each scene: its length in frames, and what frame t of it shows
+const SCENES = [
+  { name: "hero", len: 108, show: (t) => ({ bleed: pic("hero", t + 1), scale: lerp(1, 1.03, t / 108), ground: "#0b0b0c" }) },
+  { name: "land", len: 108, show: (t) => ({ bleed: pic("land", t + 1), scale: 1.03, ground: "#fff" }) },
+  // the product: the quote is ready, and its summary
+  { name: "ready", len: 180, cap: "The Deep quote is ready.", show: (t) => {
+      const img = t < 78 ? "f/chat_top.jpg" : pic("rail", run(t, 78, 172, 70));
+      const p = smooth(t / 120);
+      return { win: img, cam: () => mix([0.86, 0.5, 0.5], [1.62, 0.5, 0.5], p), ground: "#ecf0f3" };
+    } },
+  // the conversation: only the lines that need a person
+  { name: "chat", len: 150, cap: "O2 went through all 39 lines, and all are settled.", show: (t) => ({ win: pic("chat", run(t, 12, 138, 130)), cam: () => mix([1.62, 0.5, 0.5], [1.56, 0.5, 0.47], smooth(t / 150)), ground: "#ecf0f3" }) },
+  // the BOM itself: the split view, then its right-hand panel alone: across to supplier and stock, then down the lines
+  { name: "table", len: 300, cap: "All 39 lines are settled · $2,238.76 for 100 boards · 37 of 39 in stock", show: (t) => {
+      const img = t < 60 ? "f/panel_top.jpg" : t < 118 ? pic("tableX", run(t, 60, 116, 50)) : pic("tableYB", run(t, 122, 290, 170));
+      const p = smooth((t - 6) / 46);
+      // the window is cut down to the panel (it starts 55.6% across) as the camera moves in on it
+      return { win: img, cam: () => mix([0.92, 0.5, 0.5], [2.02, 0.778, 0.43], p), cut: p, ground: "#ecf0f3" };
+    } },
+  // every line decided: the quote can go out
+  { name: "export", len: 96, show: (t) => ({ win: pic("chat", 130), cam: () => mix([1.5, 0.5, 0.62], [2.05, 0.5, 0.79], smooth(t / 80)), ground: "#ecf0f3" }) },
+  { name: "end", len: 120, show: (t) => ({ end: t, ground: "#0b0b0c" }) },
+];
+const TOTAL = SCENES.reduce((n, s) => n + s.len, 0);
+window.FILM = { fps: FPS, frames: TOTAL };
+
+async function set(img, src) {
+  if (img.dataset.src === src) return;
+  img.dataset.src = src;
+  img.src = src;
+  await img.decode();
+}
+
+window.renderFrame = async (f) => {
+  let at = 0, scene = SCENES[0];
+  for (const s of SCENES) { if (f < at + s.len) { scene = s; break; } at += s.len; }
+  const t = f - at, v = scene.show(t);
+  $("ground").style.background = v.ground;
+  $("bleed").style.display = v.bleed ? "block" : "none";
+  $("wrap").style.display = v.win ? "block" : "none";
+  $("end").style.display = v.end !== undefined ? "grid" : "none";
+  if (v.bleed) { await set($("bleedImg"), v.bleed); $("bleedImg").style.transform = `scale(${v.scale})`; }
+  if (v.win) {
+    await set($("winImg"), v.win);
+    v.cam();
+    $("win").style.clipPath = v.cut ? `inset(0 0 0 ${(55.6 * v.cut).toFixed(2)}% round 18px)` : "none";
+  }
+  // the caption is uncovered from its left edge, and covered again before the scene ends
+  const cap = $("capText");
+  if (scene.cap) {
+    cap.textContent = scene.cap;
+    const inP = expo((t - 8) / 16), outP = smooth((t - (scene.len - 10)) / 9);
+    cap.style.visibility = "visible";
+    cap.style.clipPath = `inset(0 ${((1 - inP) * 100).toFixed(2)}% 0 ${(outP * 100).toFixed(2)}% round 14px)`;
+  } else cap.style.visibility = "hidden";
+  if (v.end !== undefined) {
+    // the mark, the line and the name rise out of their rows, one after another
+    [["logo", 6], ["endLine", 14], ["endSub", 24]].forEach(([id, d]) => { $(id).style.transform = `translateY(${((1 - expo((v.end - d) / 26)) * 110).toFixed(2)}%)`; });
+  }
+  return true;
+};
+</script>
