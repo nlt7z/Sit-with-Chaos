@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 
 import { actionClass } from "@/components/Action";
 import { SilkBand } from "@/components/SilkBand";
@@ -97,10 +97,9 @@ export function UnlockGate({ next }: { next: string }) {
   const swap = reduced
     ? {}
     : {
-        initial: { opacity: 0, y: 12 },
-        animate: { opacity: 1, y: 0 },
-        exit: { opacity: 0, y: -6 },
-        transition: { duration: 0.35, ease: EASE },
+        initial: { opacity: 0, y: 10 },
+        animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EXPO, delay: 0.08 } },
+        exit: { opacity: 0, y: -8, transition: { duration: 0.18, ease: EXIT } },
       };
 
   const busy = state === "checking" || state === "open";
@@ -219,19 +218,21 @@ export function UnlockGate({ next }: { next: string }) {
           </p>
         </motion.form>
 
-        <motion.div {...enter(2)} className="mt-8 flex flex-col items-center">
-          <AnimatePresence mode="wait" initial={false}>
+        <motion.div {...enter(2)} className="mt-8 grid justify-items-center">
+          {/* the button leaves as the note arrives: both sit in the same grid cell, each centred on its own,
+              so they overlap in time (no empty beat) and neither is moved by the other */}
+          <AnimatePresence initial={false}>
             {ask === "closed" ? (
-              <motion.button key="ask" {...swap} type="button" onClick={() => setAsk("open")} className={`${actionClass("label", "dark")} ${HALO}`}>
+              <motion.button key="ask" {...swap} type="button" onClick={() => setAsk("open")} className={`[grid-area:1/1] self-start ${actionClass("label", "dark")} ${HALO}`}>
                 Request access
               </motion.button>
             ) : ask === "sent" ? (
-              <motion.p key="sent" {...swap} role="status" className={NOTE}>
+              <motion.p key="sent" {...swap} role="status" className={`[grid-area:1/1] self-start ${NOTE}`}>
                 Message sent
               </motion.p>
             ) : (
-              <motion.div key="form" {...swap}>
-                <RequestForm next={next} onSent={() => setAsk("sent")} onCancel={() => setAsk("closed")} />
+              <motion.div key="form" className="[grid-area:1/1]" {...(reduced ? {} : { exit: { opacity: 0, y: 8, transition: { duration: 0.2, ease: EXIT } } })}>
+                <RequestForm next={next} reduced={reduced} onSent={() => setAsk("sent")} onCancel={() => setAsk("closed")} />
               </motion.div>
             )}
           </AnimatePresence>
@@ -241,7 +242,17 @@ export function UnlockGate({ next }: { next: string }) {
   );
 }
 
-function RequestForm({ next, onSent, onCancel }: { next: string; onSent: () => void; onCancel: () => void }) {
+// the note opens piece by piece: each field rises 16px into place, 70 ms after the one above it
+const NOTE_IN = { hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.04 } } };
+const PIECE_IN = { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EXPO } } };
+
+function RequestForm({ next, reduced, onSent, onCancel }: { next: string; reduced: boolean; onSent: () => void; onCancel: () => void }) {
+  const first = useRef<HTMLInputElement>(null);
+  // focused as it mounts (still inside the tap, so a phone raises its keyboard), without scrolling the page
+  useLayoutEffect(() => {
+    first.current?.focus({ preventScroll: true });
+  }, []);
+  const piece = reduced ? {} : { variants: PIECE_IN };
   const [contact, setContact] = useState("");
   const [message, setMessage] = useState("");
   const [trap, setTrap] = useState("");
@@ -257,13 +268,18 @@ function RequestForm({ next, onSent, onCancel }: { next: string; onSent: () => v
   };
 
   return (
-    <form onSubmit={send} className="relative flex w-[min(20rem,calc(100vw-3rem))] flex-col gap-3">
+    <motion.form
+      onSubmit={send}
+      className="relative flex w-[min(20rem,calc(100vw-3rem))] flex-col gap-3"
+      {...(reduced ? {} : { variants: NOTE_IN, initial: "hidden", animate: "show" })}
+    >
       <label htmlFor="ask-contact" className="sr-only">
         Your email or LinkedIn
       </label>
-      <input
+      <motion.input
+        {...piece}
+        ref={first}
         id="ask-contact"
-        autoFocus
         required
         maxLength={200}
         autoComplete="email"
@@ -275,7 +291,8 @@ function RequestForm({ next, onSent, onCancel }: { next: string; onSent: () => v
       <label htmlFor="ask-message" className="sr-only">
         Message
       </label>
-      <textarea
+      <motion.textarea
+        {...piece}
         id="ask-message"
         rows={3}
         maxLength={2000}
@@ -296,7 +313,7 @@ function RequestForm({ next, onSent, onCancel }: { next: string; onSent: () => v
         className="pointer-events-none absolute left-0 top-0 h-px w-px opacity-0"
       />
 
-      <div className="mt-2 flex items-center justify-between">
+      <motion.div {...piece} className="mt-2 flex items-center justify-between">
         <button type="button" onClick={onCancel} className={`${actionClass("label", "dark")} ${HALO}`}>
           Cancel
         </button>
@@ -310,11 +327,11 @@ function RequestForm({ next, onSent, onCancel }: { next: string; onSent: () => v
             <SplitTextChars text={state === "sending" ? "Sending" : "Send"} />
           </span>
         </button>
-      </div>
+      </motion.div>
 
       <p role="alert" className={`h-5 text-center ${NOTE}`}>
         {state === "error" ? "Couldn't send. Try again." : ""}
       </p>
-    </form>
+    </motion.form>
   );
 }
