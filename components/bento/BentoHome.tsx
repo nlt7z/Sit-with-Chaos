@@ -2,7 +2,7 @@
 
 /**
  * BentoHome — the homepage: a single-screen, NO-SCROLL puzzle of draggable
- * widget windows on a dark canvas. Lime marks the CTA, the switch, card glows, corner arrows, the name, the Now dot and the globe arcs. Four columns; each
+ * widget windows on a dark canvas, filling the page edge to edge. Lime marks the CTA, the switch, card glows, corner arrows, the name, the Now dot and the globe arcs. Four columns (the work strip, identity, the films, location); each
  * card's flex-[N] is its share of the column height. Every block names itself
  * top-left (company, project, or widget) except the identity card and the
  * switch. Pointing at a block reflows the board around it (useLiveBento).
@@ -32,6 +32,15 @@ const INTRO =
 // where it plays with sound
 const NOW_FILM = { src: "/assets/o2/o2-film-v8.mp4", poster: "/assets/o2/o2-film-v8-still.jpg" };
 const O2_CASE = "/work/o2";
+
+// the work strip (far left on a wide desktop): the other case studies, one
+// block each. A still at rest; its cover film plays while the block is pointed at
+const WORK = [
+  { slug: "liner", company: "Liner", film: "/assets/liner/liner-cover.mp4", poster: "/assets/work/posters/liner.jpg" },
+  { slug: "meituan-im", company: "Meituan", film: "/assets/meituan-im/meituan-present/meituan-present-1.mp4", poster: "/assets/work/posters/meituan.jpg" },
+  { slug: "ai-character", company: "Alibaba Cloud", film: "/assets/ai-character/showroom-light-loop.mp4", poster: "/assets/work/posters/alibaba.jpg" },
+  { slug: "tiktok", company: "TikTok", film: "/assets/TikTok/showcase.mp4", poster: "/assets/work/posters/tiktok.jpg" },
+];
 
 // Meituan block hidden from the homepage for now (2026-10-16); flip to restore
 const SHOW_MEITUAN = false;
@@ -215,6 +224,42 @@ function InViewVideo({ src, poster, className = "" }: { src: string; poster?: st
         />
       ) : null}
     </>
+  );
+}
+
+/* a case study's cover in the work strip. A side block, so it sits dimmed
+   like the art card; pointing at the block brings it to full strength and
+   plays the cover film (loaded only then), and leaving pauses it. */
+function WorkCover({ film, poster, reduced }: { film: string; poster: string; reduced: boolean }) {
+  const box = useRef<HTMLDivElement>(null);
+  const vref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const card = box.current?.closest<HTMLElement>("[data-live]");
+    const v = vref.current;
+    if (!card || !v || reduced) return;
+    const enter = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      if (!v.src) v.src = film;
+      v.play().catch(() => {});
+    };
+    const leave = () => {
+      v.pause();
+      setPlaying(false);
+    };
+    card.addEventListener("pointerenter", enter);
+    card.addEventListener("pointerleave", leave);
+    return () => {
+      card.removeEventListener("pointerenter", enter);
+      card.removeEventListener("pointerleave", leave);
+    };
+  }, [film, reduced]);
+  return (
+    <div ref={box} className="pointer-events-none relative mx-2 mb-2 min-h-0 flex-1 overflow-hidden rounded-[14px] bg-[#141416] opacity-60 saturate-[0.55] transition-[opacity,filter] duration-300 group-hover:opacity-100 group-hover:saturate-100">
+      <video ref={vref} muted loop playsInline preload="none" aria-hidden onPlaying={() => setPlaying(true)} className="absolute inset-0 h-full w-full object-cover" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={poster} alt="" aria-hidden className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${playing ? "opacity-0" : "opacity-100"}`} />
+    </div>
   );
 }
 
@@ -505,17 +550,30 @@ export function BentoHome() {
             flows directly into the grid below; CSS `order-*` then sequences them
             into a single intentional feed. On md+ the wrappers reassert as the
             four flex columns of the no-scroll desktop puzzle. */}
-        {/* the side columns are capped, so spare width becomes margin around
-            the bundle instead of a bigger photo and globe: the two middle
-            blocks (Qbix, the O2 film) are the focus */}
+        {/* the board fills the page edge to edge: the middle column is as wide
+            as two 16:9 frames stacked in the screen height allow, and the
+            side columns share whatever width is left (the work strip joins
+            them from 1360px) */}
         {/* data-col / live mark how each column and block takes part in the
             reflow: the pointed-at block's column widens and its row grows,
             the rest give way (see useLiveBento) */}
         <div ref={board} className="grid grid-cols-2 content-start gap-2.5 md:flex md:min-h-0 md:flex-1 md:justify-center md:gap-2.5 md:overflow-hidden">
+          {/* ===== col 0 — the work strip: the other case studies, one block
+              each. Only on a desktop wide enough for four columns; a phone
+              gets them as a 2 × 2 after the films ===== */}
+          <div data-col data-grow="1.7" className="contents md:hidden min-[1360px]:flex min-[1360px]:min-h-0 min-[1360px]:min-w-0 min-[1360px]:flex-[0.62] min-[1360px]:flex-col min-[1360px]:gap-2.5">
+            {WORK.map((w, i) => (
+              <BentoCard key={w.slug} live="grow" label={w.company} headerRight={<CornerArrow href={`/work/${w.slug}`} label={`${w.company} case study`} />} surface="dark" drag={drag} index={10 + i} className="order-5 col-span-1 h-[190px] min-h-0 md:order-none md:h-auto md:flex-1">
+                <Link href={`/work/${w.slug}`} aria-label={`${w.company} case study`} className="absolute inset-0 z-30 block" />
+                <WorkCover film={w.film} poster={w.poster} reduced={reduced} />
+              </BentoCard>
+            ))}
+          </div>
+
           {/* ===== col 1 — the switch · identity (both their own height) ·
               photo · art (the art card only where the column is tall and
               wide enough). The column never gets narrower than the switch. ===== */}
-          <div data-col data-grow="1.35" data-floor="262" className="contents md:flex md:min-h-0 md:max-w-[clamp(300px,21vw,400px)] md:flex-[1.03] md:flex-col md:gap-2.5">
+          <div data-col data-grow="1.35" data-floor="262" className="contents md:flex md:min-h-0 md:min-w-0 md:flex-[1.03] md:flex-col md:gap-2.5">
             <SwitchTile active="home" className="hidden md:block md:flex-none" />
 
             <BentoCard live="fixed" surface="glass" drag={drag} index={0} className="order-1 col-span-2 md:order-none md:flex-none">
@@ -607,7 +665,7 @@ export function BentoHome() {
           ) : null}
 
           {/* ===== col 4 — location globe(4) · journey(3) ===== */}
-          <div data-col data-grow="1.5" className="contents md:flex md:min-h-0 md:max-w-[clamp(280px,19vw,370px)] md:flex-[0.9] md:flex-col md:gap-2.5">
+          <div data-col data-grow="1.5" className="contents md:flex md:min-h-0 md:min-w-0 md:flex-[0.9] md:flex-col md:gap-2.5">
             <BentoCard live="grow" label="Location" surface="dark" drag={drag} index={2} className="order-7 col-span-2 h-[280px] min-h-0 flex-[4] md:order-none md:h-auto">
               {/* a side card: the globe sits back a little, full strength on hover */}
               <div className="relative min-h-0 flex-1 opacity-70 transition-opacity duration-300 group-hover:opacity-100">

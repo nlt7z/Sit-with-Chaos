@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { actionClass } from "@/components/Action";
-import { Ridges } from "@/components/Ridges";
+import { SilkBand } from "@/components/SilkBand";
 import { SplitTextChars } from "@/components/SplitBtn";
 import { EASE, REVEAL, STAGGER } from "@/lib/motion";
 
@@ -12,11 +12,11 @@ import { requestAccess, unlockSite } from "./actions";
 
 const LENGTH = 4;
 
-// opaque (white 6% / 8% over #0a0b0c) so the lines behind never run under the text
+// opaque (white 6% / 8% over #0a0b0c) so the points behind never run under the text
 const FIELD =
   "w-full rounded-[14px] bg-[#191a1b] px-4 text-[16px] text-white outline-none transition-[background-color,box-shadow] duration-150 ease-portfolio placeholder:text-white/35 focus:bg-[#1e1f20] focus:shadow-[inset_0_0_0_1px_rgba(210,255,0,0.7)] md:text-[15px]";
 
-// small text keeps a soft halo of the page colour, so a line passing behind never cuts through it
+// small text keeps a soft halo of the page colour, so the band passing behind never cuts through it
 const HALO = "[text-shadow:0_0_6px_#0a0b0c,0_0_14px_#0a0b0c,0_0_24px_#0a0b0c]";
 
 const NOTE = `text-[13px] font-medium tracking-[-0.005em] text-white/60 ${HALO}`;
@@ -41,9 +41,9 @@ const SHAKE = Array.from({ length: 24 }, (_, i) => {
  * Motion's "Code cells" do: each dot rises through its cell's mask, one caret
  * springs from cell to cell, a wrong code shakes the row on a damped sine and
  * the dots drop out, the right one turns the cells lime one after another,
- * then a full load of `next`. Behind it, Qbix Motion's "Rising ridges" as a
- * valley: flat behind the code, rising at both edges. Below, "Request access"
- * opens a short note that is emailed to Yuan.
+ * then a full load of `next`. Behind it, the turning band of points from O2's
+ * claim page (SilkBand). Below, "Request access" opens a short note that is
+ * emailed to Yuan.
  */
 export function UnlockGate({ next }: { next: string }) {
   const [code, setCode] = useState("");
@@ -113,7 +113,7 @@ export function UnlockGate({ next }: { next: string }) {
         className="pointer-events-none fixed inset-0"
         {...(reduced ? {} : { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 1.6, ease: EASE } })}
       >
-        <Ridges className="h-full w-full" centers={[0.06, 0.94]} spread={0.2} amp={0.2} ampOfWidth={0.15} top={0.75} bottom={1.02} lines={18} alpha={0.2} />
+        <SilkBand className="h-full w-full" />
       </motion.div>
 
       {/* top-anchored (not centred) so the note opening below never moves the code */}
