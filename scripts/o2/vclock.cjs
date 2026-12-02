@@ -1,11 +1,13 @@
 // The virtual clock the O2 films are made on (after Qbix Motion's tools/vclock.cjs, without its
 // video stepping). Installed in every frame of a page before its own scripts run, it drives timers,
 // animation frames, Date, performance.now and every CSS and Web Animation from one number, which
-// window.__vt.advance(ms) steps. Used by film-site.cjs and film-claim.cjs.
+// window.__vt.advance(ms) steps. Used by film-site.cjs, film-dfm.cjs and film-claim.cjs.
+// Videos are left alone unless window.__vtVideos is set before the page loads: then every video is
+// held and shown at the clock's time (looping), for pages whose hero is a film playing by itself.
 const CLOCK = () => {
   // every frame gets its own clock (a cross-origin child cannot reach the top one's); all are stepped together
   const T = (window.__vt = { now: 0 });
-  const S = { seq: 1, timers: new Map(), rafs: new Map(), tracked: new WeakMap() };
+  const S = { seq: 1, timers: new Map(), rafs: new Map(), tracked: new WeakMap(), videos: new WeakMap() };
   const RealDate = Date;
   const base = RealDate.now();
   performance.now = () => T.now;
@@ -41,6 +43,15 @@ const CLOCK = () => {
       const end = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming().endTime : Infinity;
       if (Number.isFinite(end) && t >= end) { a.currentTime = end; try { a.finish(); } catch (e) {} }
       else a.currentTime = t;
+    }
+    if (window.__vtVideos) {
+      document.querySelectorAll("video").forEach((v) => {
+        let from = S.videos.get(v);
+        if (from === undefined) { from = now; S.videos.set(v, from); }
+        if (!v.paused) v.pause();
+        const d = v.duration;
+        if (Number.isFinite(d) && d > 0) { const at = ((now - from) / 1000) % d; if (Math.abs(v.currentTime - at) > 0.02) v.currentTime = at; }
+      });
     }
   };
 };

@@ -1,11 +1,12 @@
 "use client";
 
 /**
- * MotionWall — the Lab page: one long waterfall. It opens with the motion
- * challenge (a motion a day, from the Qbix Motion library): first the pieces
- * Yuan has downloaded a film of, then the other dated ones, newest first. The
- * earlier Lab work (prototypes, sites, a game) follows, then the early motion
- * pieces and the 3D ones, and the art practice closes the wall.
+ * MotionWall — the Lab page: one long waterfall, three tiles to a row. Its
+ * first screen holds one of each kind of work. After that comes the motion
+ * challenge (a motion a day, from the Qbix Motion library): the pieces Yuan
+ * has downloaded a film of, the other dated ones newest first, the early ones
+ * and the 3D ones, with the earlier Lab work (prototypes, sites, a game)
+ * scattered through the wall and the art practice through its second half.
  *
  * A motion tile is the piece's own hover film (720 × 450) cropped to where the
  * piece sits in its frame, playing while it is on screen; it opens the live
@@ -32,8 +33,51 @@ const BATCH = 40;
 
 const piecesOf = (...tiers: number[]): Item[] => ALL.filter((p) => tiers.includes(p.tier)).map((piece) => ({ kind: "piece", key: piece.id, piece }));
 const worksOf = (list: Work[]): Item[] => list.map((work) => ({ kind: "work", key: work.title, work }));
-// downloaded and dated motion · earlier work · early and 3D motion · art
-const WALL: Item[] = [...piecesOf(1, 2), ...worksOf(WORKS), ...piecesOf(3, 4), ...worksOf(ART)];
+
+/** A small seeded generator (mulberry32), so the scatter is the same on the server, in the browser and on every visit. */
+function seeded(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Scatter `extra` through `base` from `from` on (a share of its length): the
+ *  stretch is cut into as many parts as there are tiles to place, and each
+ *  tile lands at a random place in its own part, so they never bunch up. */
+function scatter(base: Item[], extra: Item[], from: number, seed: number): Item[] {
+  const rnd = seeded(seed);
+  const order = extra.map((it) => ({ it, k: rnd() })).sort((a, b) => a.k - b.k).map((x) => x.it);
+  const start = Math.round(base.length * from);
+  const part = (base.length - start) / order.length;
+  const at = order.map((_, i) => start + Math.floor((i + rnd()) * part));
+  const out = base.slice();
+  // from the back, so earlier places stay where they were drawn
+  for (let i = order.length - 1; i >= 0; i--) out.splice(at[i], 0, order[i]);
+  return out;
+}
+
+// The first screen shows one of each kind (Yuan: "第一屏里能看见这些每样一个"):
+// a downloaded motion, an earlier work, a 3D motion, a dated motion, an art
+// piece and one more downloaded motion: two rows of three.
+function opening(): { first: Item[]; rest: Item[]; works: Item[]; art: Item[] } {
+  const motion = piecesOf(1, 2, 3, 4);
+  const works = worksOf(WORKS);
+  const art = worksOf(ART);
+  const take = (list: Item[], test: (it: Item) => boolean) => list.splice(list.findIndex(test), 1)[0];
+  const tier = (n: number) => (it: Item) => it.kind === "piece" && it.piece.tier === n;
+  const first = [take(motion, tier(1)), take(works, () => true), take(motion, tier(4)), take(motion, tier(2)), take(art, () => true), take(motion, tier(1))];
+  return { first, rest: motion, works, art };
+}
+
+// after the first screen: the motions in order (downloaded, dated, early, 3D),
+// with the earlier work scattered among them and the art through the second half
+const OPEN = opening();
+const WALL: Item[] = [...OPEN.first, ...scatter(scatter(OPEN.rest, OPEN.art, 0.5, 11), OPEN.works, 0, 7)];
 
 // the library films a piece in an 800 × 500 frame
 const FRAME = { w: 800, h: 500 };
@@ -74,7 +118,7 @@ function useColumns() {
   useEffect(() => {
     const fit = () => {
       const w = window.innerWidth;
-      setN(w < 640 ? 1 : w < 1024 ? 2 : w < 1280 ? 3 : w < 1900 ? 4 : 5);
+      setN(w < 640 ? 1 : w < 1024 ? 2 : 3); // three to a row on a desktop
     };
     fit();
     window.addEventListener("resize", fit);
