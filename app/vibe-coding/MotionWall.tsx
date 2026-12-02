@@ -1,31 +1,39 @@
 "use client";
 
 /**
- * MotionWall — the Lab page: work from the Qbix Motion library as a waterfall
- * of tiles. Each tile is the piece's own hover film (720 × 450, from the
- * library) cropped to where the piece sits in its frame, so every tile keeps
- * the piece's own shape. Films play while their tile is on screen; a tile
- * opens the live piece on qbix.space/motion.
+ * MotionWall — the Lab page: one long waterfall. It opens with the motion
+ * challenge (a motion a day, from the Qbix Motion library): first the pieces
+ * Yuan has downloaded a film of, then the other dated ones, newest first. The
+ * earlier Lab work (prototypes, sites, a game) follows, then the early motion
+ * pieces and the 3D ones, and the art practice closes the wall.
  *
- * /vibe-coding?pick shows every recent piece and turns a click into a tick:
- * the bar at the foot counts the ticks and copies their ids, which go into
- * selected.ts.
+ * A motion tile is the piece's own hover film (720 × 450) cropped to where the
+ * piece sits in its frame, playing while it is on screen; it opens the live
+ * piece on qbix.space/motion. A work tile is a still whose film, when it has
+ * one, plays while the tile is pointed at. The wall is rendered a batch at a
+ * time as the reader nears its end.
  */
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { Action, actionClass } from "@/components/Action";
+import { Action } from "@/components/Action";
 import { RAIL_CLEARANCE } from "@/components/bento/railClearance";
 
 import PIECES from "./motion-pieces.json";
-import { SELECTED } from "./selected";
+import { ART, WORKS, type Work } from "./works";
 
-type Piece = { id: string; title: string; cat: string; added: string; box: number[] };
+type Piece = { id: string; title: string; cat: string; added?: string; downloaded?: string; tier: number; box: number[] };
+type Item = { kind: "piece"; key: string; piece: Piece } | { kind: "work"; key: string; work: Work };
 
 const ALL = PIECES as Piece[];
-const BY_ID = new Map(ALL.map((p) => [p.id, p]));
 const LIBRARY = "https://qbix.space/motion";
-const STORE = "yf-lab-picks-v1";
+const BATCH = 40;
+
+const piecesOf = (...tiers: number[]): Item[] => ALL.filter((p) => tiers.includes(p.tier)).map((piece) => ({ kind: "piece", key: piece.id, piece }));
+const worksOf = (list: Work[]): Item[] => list.map((work) => ({ kind: "work", key: work.title, work }));
+// downloaded and dated motion · earlier work · early and 3D motion · art
+const WALL: Item[] = [...piecesOf(1, 2), ...worksOf(WORKS), ...piecesOf(3, 4), ...worksOf(ART)];
 
 // the library films a piece in an 800 × 500 frame
 const FRAME = { w: 800, h: 500 };
@@ -50,6 +58,17 @@ function crop(box: number[]) {
   return { x, y, w, h };
 }
 
+/** a tile's height in column widths (its picture, without the caption) */
+const tall = (it: Item) => {
+  if (it.kind === "work") return it.work.h / it.work.w;
+  const c = crop(it.piece.box);
+  return c.h / c.w;
+};
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "2026-12-01" → "Dec 1" */
+const day = (iso: string) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`;
+
 function useColumns() {
   const [n, setN] = useState(0);
   useEffect(() => {
@@ -64,27 +83,41 @@ function useColumns() {
   return n;
 }
 
-/* One tile. The thumbnail stays on top until the film is really playing; the
-   film loads the first time the tile comes on screen and plays only while most
-   of it is visible (with reduced motion, only under the pointer). */
-function Tile({ piece, pick, picked, onToggle }: { piece: Piece; pick: boolean; picked: boolean; onToggle: () => void }) {
+const SHELL =
+  "group block w-full rounded-[14px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nltLime/70 focus-visible:ring-offset-4 focus-visible:ring-offset-[#0a0b0c]";
+
+function Caption({ title, when }: { title: string; when?: string }) {
+  return (
+    <span className="mt-2.5 flex items-baseline justify-between gap-3 px-1 text-[13px] font-medium tracking-[-0.005em]">
+      <span className="text-white/80 transition-colors duration-150 group-hover:text-white">{title}</span>
+      {when ? <span className="shrink-0 tabular-nums text-white/40">{when}</span> : null}
+    </span>
+  );
+}
+
+/* A film in a tile. The still stays on top until the film is really playing.
+   `mode` "seen": loads the first time the tile comes on screen and plays while
+   most of it is visible (with reduced motion, only under the pointer);
+   "hover": loads and plays only while the tile is pointed at. */
+function useTileFilm(src: string | undefined, mode: "seen" | "hover") {
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
-  const c = crop(piece.box);
-
   useEffect(() => {
     const el = box.current;
     const v = video.current;
-    if (!el || !v) return;
+    if (!el || !v || !src) return;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let seen = false, over = false;
     const sync = () => {
-      const run = calm ? over : seen;
+      const run = mode === "hover" || calm ? over : seen;
       if (run) {
-        if (!v.src) v.src = `/assets/motion/${piece.id}.mp4`;
+        if (!v.src) v.src = src;
         v.play().catch(() => {});
-      } else v.pause();
+      } else {
+        v.pause();
+        if (mode === "hover") setPlaying(false);
+      }
     };
     const io = new IntersectionObserver(
       ([e]) => {
@@ -103,8 +136,13 @@ function Tile({ piece, pick, picked, onToggle }: { piece: Piece; pick: boolean; 
       el.removeEventListener("pointerenter", enter);
       el.removeEventListener("pointerleave", leave);
     };
-  }, [piece.id]);
+  }, [src, mode]);
+  return { box, video, playing, setPlaying };
+}
 
+function PieceTile({ piece }: { piece: Piece }) {
+  const { box, video, playing, setPlaying } = useTileFilm(`/assets/motion/${piece.id}.mp4`, "seen");
+  const c = crop(piece.box);
   // the whole frame, placed so that the crop fills the tile
   const frame = {
     left: `${(-c.x / c.w) * 100}%`,
@@ -112,111 +150,91 @@ function Tile({ piece, pick, picked, onToggle }: { piece: Piece; pick: boolean; 
     width: `${(FRAME.w / c.w) * 100}%`,
     height: `${(FRAME.h / c.h) * 100}%`,
   };
-
-  const media = (
-    <div ref={box} className="relative overflow-hidden rounded-[14px] bg-[#f3f4f5]" style={{ aspectRatio: `${c.w} / ${c.h}` }}>
-      <div className="absolute" style={frame}>
-        <video ref={video} muted loop playsInline preload="none" aria-hidden onPlaying={() => setPlaying(true)} className="absolute inset-0 h-full w-full" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`/assets/motion/${piece.id}.jpg`}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className={`absolute inset-0 h-full w-full transition-opacity duration-300 ${playing ? "opacity-0" : "opacity-100"}`}
-        />
+  return (
+    <a href={`${LIBRARY}/#/${piece.id}`} target="_blank" rel="noopener noreferrer" aria-label={`${piece.title} (opens in a new tab)`} className={SHELL}>
+      <div ref={box} className="relative overflow-hidden rounded-[14px] bg-[#f3f4f5]" style={{ aspectRatio: `${c.w} / ${c.h}` }}>
+        <div className="absolute" style={frame}>
+          <video ref={video} muted loop playsInline preload="none" aria-hidden onPlaying={() => setPlaying(true)} className="absolute inset-0 h-full w-full" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`/assets/motion/${piece.id}.jpg`}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className={`absolute inset-0 h-full w-full transition-opacity duration-300 ${playing ? "opacity-0" : "opacity-100"}`}
+          />
+        </div>
       </div>
-      {pick ? (
-        <span
-          aria-hidden
-          className={`absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full text-[14px] transition-colors duration-150 ${
-            picked ? "bg-nltLime text-[#0a0b0c]" : "bg-[#0a0b0c]/25 text-transparent group-hover:bg-[#0a0b0c]/60 group-hover:text-white"
-          }`}
-        >
-          ✓
-        </span>
-      ) : null}
-    </div>
-  );
-
-  const caption = (
-    <span className="mt-2.5 flex items-baseline justify-between gap-3 px-1 text-[13px] font-medium tracking-[-0.005em]">
-      <span className="text-white/80 transition-colors duration-150 group-hover:text-white">{piece.title}</span>
-      <span className="shrink-0 text-white/40">{piece.cat}</span>
-    </span>
-  );
-
-  const shell = "group block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nltLime/70 focus-visible:ring-offset-4 focus-visible:ring-offset-[#0a0b0c] rounded-[14px]";
-
-  return pick ? (
-    <button type="button" onClick={onToggle} aria-pressed={picked} className={shell}>
-      {media}
-      {caption}
-    </button>
-  ) : (
-    <a href={`${LIBRARY}/#/${piece.id}`} target="_blank" rel="noopener noreferrer" aria-label={`${piece.title} (opens in a new tab)`} className={shell}>
-      {media}
-      {caption}
+      <Caption title={piece.title} when={piece.added ? day(piece.added) : undefined} />
     </a>
+  );
+}
+
+function WorkTile({ work }: { work: Work }) {
+  const { box, video, playing, setPlaying } = useTileFilm(work.film, "hover");
+  const fit = `absolute inset-0 h-full w-full object-cover ${work.top ? "object-top" : ""}`;
+  const body = (
+    <>
+      <div ref={box} className="relative overflow-hidden rounded-[14px] bg-[#141416]" style={{ aspectRatio: `${work.w} / ${work.h}` }}>
+        {work.film ? <video ref={video} muted loop playsInline preload="none" aria-hidden onPlaying={() => setPlaying(true)} className={fit} /> : null}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={work.poster} alt="" loading="lazy" decoding="async" className={`${fit} transition-opacity duration-300 ${playing ? "opacity-0" : "opacity-100"}`} />
+      </div>
+      <Caption title={work.title} when={work.when} />
+    </>
+  );
+  if (!work.href) return <div className={SHELL}>{body}</div>;
+  return /^https?:/.test(work.href) ? (
+    <a href={work.href} target="_blank" rel="noopener noreferrer" aria-label={`${work.title} (opens in a new tab)`} className={SHELL}>
+      {body}
+    </a>
+  ) : (
+    <Link href={work.href} className={SHELL}>
+      {body}
+    </Link>
   );
 }
 
 export function MotionWall() {
   const cols = useColumns();
-  const [pick, setPick] = useState(false);
-  const [picks, setPicks] = useState<string[]>(SELECTED);
-  const [copied, setCopied] = useState(false);
+  const [count, setCount] = useState(BATCH);
+  const more = useRef<HTMLDivElement>(null);
 
-  // ?pick turns the wall into the chooser; ticks survive a reload
+  // the next batch arrives before the reader reaches the end
   useEffect(() => {
-    if (!new URLSearchParams(window.location.search).has("pick")) return;
-    setPick(true);
-    try {
-      const saved = JSON.parse(window.localStorage.getItem(STORE) || "null");
-      if (Array.isArray(saved)) setPicks(saved.filter((id) => BY_ID.has(id)));
-    } catch {}
-  }, []);
+    const el = more.current;
+    if (!el || count >= WALL.length) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) setCount((n) => Math.min(WALL.length, n + BATCH));
+      },
+      { rootMargin: "1400px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [count]);
 
-  const toggle = (id: string) => {
-    setCopied(false);
-    setPicks((now) => {
-      const next = now.includes(id) ? now.filter((x) => x !== id) : [...now, id];
-      try {
-        window.localStorage.setItem(STORE, JSON.stringify(next));
-      } catch {}
-      return next;
-    });
-  };
-
-  const shown = useMemo(() => (pick ? ALL : SELECTED.map((id) => BY_ID.get(id)).filter((p): p is Piece => !!p)), [pick]);
-
-  // the waterfall: each piece goes to the column that is shortest so far
+  // the waterfall: each tile goes to the column that is shortest so far, so
+  // the tiles already placed never move when a batch is added
   const columns = useMemo(() => {
     if (!cols) return [];
-    const out: Piece[][] = Array.from({ length: cols }, () => []);
-    const tall = new Array(cols).fill(0);
-    for (const p of shown) {
-      const c = crop(p.box);
-      const i = tall.indexOf(Math.min(...tall));
-      out[i].push(p);
-      tall[i] += c.h / c.w + 0.14; // the tile plus its caption, in column widths
+    const out: Item[][] = Array.from({ length: cols }, () => []);
+    const height = new Array(cols).fill(0);
+    for (const it of WALL.slice(0, count)) {
+      const i = height.indexOf(Math.min(...height));
+      out[i].push(it);
+      height[i] += tall(it) + 0.14; // the tile plus its caption, in column widths
     }
     return out;
-  }, [cols, shown]);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(picks.join(", "));
-      setCopied(true);
-    } catch {}
-  };
+  }, [cols, count]);
 
   return (
     <div className={`mx-auto w-full max-w-[1760px] px-5 pb-32 pt-10 md:pr-8 md:pt-14 ${RAIL_CLEARANCE}`}>
       <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pb-10 md:pb-14">
         <div>
-          <p className="text-[13px] font-medium tracking-[-0.005em] text-white/60">{pick ? `Pick · ${ALL.length} pieces` : "Selected work"}</p>
-          <h1 className="mt-3 font-display text-[clamp(2.2rem,4.4vw,3.6rem)] font-light leading-[1.02] tracking-[-0.02em] text-white">Qbix Motion</h1>
+          <p className="text-[13px] font-medium tracking-[-0.005em] text-white/60">Lab</p>
+          <h1 className="mt-3 font-display text-[clamp(2.2rem,4.4vw,3.6rem)] font-light leading-[1.02] tracking-[-0.02em] text-white">Motion challenge</h1>
+          <p className="mt-4 text-[15px] leading-[1.5] text-white/70">One motion every day.</p>
         </div>
         <Action href={LIBRARY} variant="label" tone="dark">
           Open the library
@@ -226,26 +244,11 @@ export function MotionWall() {
       <div className="flex items-start gap-4 md:gap-5">
         {columns.map((col, i) => (
           <div key={i} className="flex min-w-0 flex-1 flex-col gap-7">
-            {col.map((p) => (
-              <Tile key={p.id} piece={p} pick={pick} picked={picks.includes(p.id)} onToggle={() => toggle(p.id)} />
-            ))}
+            {col.map((it) => (it.kind === "piece" ? <PieceTile key={it.key} piece={it.piece} /> : <WorkTile key={it.key} work={it.work} />))}
           </div>
         ))}
       </div>
-
-      {pick ? (
-        <div className="fixed inset-x-0 bottom-5 z-40 flex justify-center px-4">
-          <div className="flex items-center gap-5 rounded-full bg-[#1b1c1d] py-2 pl-6 pr-2 text-[13px] font-medium tracking-[-0.005em] text-white/80">
-            <span role="status">{copied ? `Copied ${picks.length}` : `${picks.length} picked`}</span>
-            <button type="button" onClick={() => (setCopied(false), setPicks([]), window.localStorage.removeItem(STORE))} className={actionClass("label", "dark")}>
-              Clear
-            </button>
-            <button type="button" onClick={copy} disabled={!picks.length} className={`${actionClass("primary", "dark")} !h-9 !px-5 !text-[13px] disabled:pointer-events-none disabled:opacity-40`}>
-              Copy list
-            </button>
-          </div>
-        </div>
-      ) : null}
+      <div ref={more} aria-hidden className="h-px" />
     </div>
   );
 }

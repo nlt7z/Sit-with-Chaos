@@ -1,5 +1,398 @@
 [
  {
+  "id": "blur-edge",
+  "title": "Blur edge",
+  "cat": "Scroll",
+  "added": "2026-11-23",
+  "downloaded": "2026-11-24",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 1
+ },
+ {
+  "id": "pointer-morph",
+  "title": "Pointer morph",
+  "cat": "Cursor",
+  "added": "2026-11-20",
+  "downloaded": "2026-11-20",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 1
+ },
+ {
+  "id": "lift-menu",
+  "title": "Lift menu",
+  "cat": "Buttons",
+  "added": "2026-11-20",
+  "downloaded": "2026-11-20",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 1
+ },
+ {
+  "id": "rank-drag",
+  "title": "Rank drag",
+  "cat": "Data",
+  "added": "2026-11-20",
+  "downloaded": "2026-11-20",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 1
+ },
+ {
+  "id": "corner-float",
+  "title": "Corner float",
+  "cat": "Cards",
+  "added": "2026-11-19",
+  "downloaded": "2026-11-20",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 1
+ },
+ {
+  "id": "photo-lift",
+  "title": "Photo lift",
+  "cat": "Images",
+  "added": "2026-11-19",
+  "downloaded": "2026-11-20",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 1
+ },
+ {
+  "id": "context-compact",
+  "title": "Context compact",
+  "cat": "Agent",
+  "added": "2026-11-17",
+  "downloaded": "2026-11-18",
+  "box": [
+   131,
+   40,
+   538,
+   427
+  ],
+  "tier": 1
+ },
+ {
+  "id": "passkey-sign",
+  "title": "Passkey sign-in",
+  "cat": "Feedback",
+  "added": "2026-11-17",
+  "downloaded": "2026-11-18",
+  "box": [
+   171,
+   60,
+   458,
+   386
+  ],
+  "tier": 1
+ },
+ {
+  "id": "detent-dial",
+  "title": "Detent dial",
+  "cat": "Inputs",
+  "added": "2026-11-16",
+  "downloaded": "2026-11-17",
+  "box": [
+   75,
+   88,
+   652,
+   335
+  ],
+  "tier": 1
+ },
+ {
+  "id": "weight-field",
+  "title": "Weight field",
+  "cat": "Text",
+  "added": "2026-11-16",
+  "downloaded": "2026-11-17",
+  "box": [
+   51,
+   68,
+   698,
+   370
+  ],
+  "tier": 1
+ },
+ {
+  "id": "card-to-page",
+  "title": "Card to page",
+  "cat": "Cards",
+  "added": "2026-11-16",
+  "downloaded": "2026-11-17",
+  "box": [
+   47,
+   83,
+   706,
+   340
+  ],
+  "tier": 1
+ },
+ {
+  "id": "wiped-frost",
+  "title": "Wiped frost",
+  "cat": "Cursor",
+  "added": "2026-11-09",
+  "downloaded": "2026-11-09",
+  "box": [
+   76,
+   52,
+   648,
+   396
+  ],
+  "tier": 1
+ },
+ {
+  "id": "glass-tabs",
+  "title": "Glass tabs",
+  "cat": "Buttons",
+  "added": "2026-11-09",
+  "downloaded": "2026-11-09",
+  "box": [
+   148,
+   80,
+   507,
+   340
+  ],
+  "tier": 1
+ },
+ {
+  "id": "etched-mark",
+  "title": "Etched mark",
+  "cat": "Brand",
+  "added": "2026-11-09",
+  "downloaded": "2026-11-09",
+  "box": [
+   52,
+   23,
+   696,
+   455
+  ],
+  "tier": 1
+ },
+ {
+  "id": "lab-credit-card",
+  "title": "Card form tilt",
+  "cat": "Inputs",
+  "downloaded": "2026-11-07",
+  "box": [
+   25,
+   80,
+   747,
+   340
+  ],
+  "tier": 1
+ },
+ {
+  "id": "lab-rc-index-hover",
+  "title": "Trailing preview",
+  "cat": "Images",
+  "downloaded": "2026-11-07",
+  "box": [
+   4,
+   4,
+   792,
+   404
+  ],
+  "tier": 1
+ },
+ {
+  "id": "kerning-pass",
+  "title": "Kerning pass",
+  "cat": "Text",
+  "added": "2026-11-06",
+  "downloaded": "2026-11-06",
+  "box": [
+   76,
+   79,
+   648,
+   342
+  ],
+  "tier": 1
+ },
+ {
+  "id": "cube-field",
+  "title": "Cube field",
+  "cat": "Backgrounds",
+  "added": "2026-11-06",
+  "downloaded": "2026-11-06",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 1
+ },
+ {
+  "id": "lab-hover-hole",
+  "title": "Peek holes",
+  "cat": "Cursor",
+  "downloaded": "2026-11-04",
+  "box": [
+   0,
+   4,
+   729,
+   496
+  ],
+  "tier": 1
+ },
+ {
+  "id": "lab-rc-constellation",
+  "title": "Float to index",
+  "cat": "Images",
+  "downloaded": "2026-11-04",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 1
+ },
+ {
+  "id": "lab-rc-momentum",
+  "title": "Flick strip",
+  "cat": "Images",
+  "downloaded": "2026-11-04",
+  "box": [
+   0,
+   0,
+   800,
+   476
+  ],
+  "tier": 1
+ },
+ {
+  "id": "lab-hanging-cards",
+  "title": "Hanging tags",
+  "cat": "Cards",
+  "downloaded": "2026-11-04",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 1
+ },
+ {
+  "id": "split-cta",
+  "title": "Letter wave",
+  "cat": "Buttons",
+  "downloaded": "2026-11-04",
+  "box": [
+   117,
+   123,
+   566,
+   257
+  ],
+  "tier": 1
+ },
+ {
+  "id": "text-wipe",
+  "title": "Text wipe",
+  "cat": "Text",
+  "downloaded": "2026-11-04",
+  "box": [
+   88,
+   113,
+   625,
+   284
+  ],
+  "tier": 1
+ },
+ {
+  "id": "lab-kinetic-grow",
+  "title": "Kinetic grid",
+  "cat": "Text",
+  "downloaded": "2026-11-04",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 1
+ },
+ {
+  "id": "lab-word-trail",
+  "title": "Ink trail",
+  "cat": "Brand",
+  "downloaded": "2026-11-04",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 1
+ },
+ {
+  "id": "pick-heat-word",
+  "title": "Heat dots",
+  "cat": "Brand",
+  "downloaded": "2026-11-04",
+  "box": [
+   111,
+   113,
+   578,
+   386
+  ],
+  "tier": 1
+ },
+ {
+  "id": "lab-sand-heal",
+  "title": "Healing sand",
+  "cat": "Brand",
+  "downloaded": "2026-11-04",
+  "box": [
+   0,
+   61,
+   780,
+   439
+  ],
+  "tier": 1
+ },
+ {
+  "id": "kova",
+  "title": "App to brand",
+  "cat": "Scenes",
+  "downloaded": "2026-11-04",
+  "box": [
+   0,
+   0,
+   666,
+   500
+  ],
+  "tier": 1
+ },
+ {
   "id": "endless-grid",
   "title": "Endless grid",
   "cat": "Images",
@@ -9,7 +402,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "spot-tour",
@@ -21,7 +415,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "nav-morph",
@@ -33,7 +428,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "widget-grid",
@@ -45,7 +441,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "toc-trace",
@@ -57,7 +454,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "swipe-actions",
@@ -69,7 +467,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "selection-loupe",
@@ -81,7 +480,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "pull-refresh",
@@ -93,7 +493,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "fine-scrub",
@@ -105,7 +506,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "pinch-zoom",
@@ -117,7 +519,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "confirm-press",
@@ -129,7 +532,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "aware-underline",
@@ -141,7 +545,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "edge-light",
@@ -153,7 +558,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "row-actions",
@@ -165,7 +571,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "add-stepper",
@@ -177,7 +584,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "slip-under",
@@ -189,7 +597,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "tick-off",
@@ -201,7 +610,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "bar-threshold",
@@ -213,7 +623,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "bar-race",
@@ -225,7 +636,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "row-expand",
@@ -237,7 +649,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "step-ring",
@@ -249,7 +662,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "column-drag",
@@ -261,7 +675,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "brush-zoom",
@@ -273,7 +688,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "dot-regroup",
@@ -285,7 +701,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "iris-clear",
@@ -297,7 +714,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "step-toast",
@@ -309,7 +727,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "drill-down",
@@ -321,7 +740,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "step-wheel",
@@ -333,7 +753,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "table-to-chart",
@@ -345,7 +766,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "plan-rewrite",
@@ -357,7 +779,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "canvas-split",
@@ -369,7 +792,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "command-pages",
@@ -381,7 +805,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "marquee-select",
@@ -393,7 +818,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "pin-notes",
@@ -405,7 +831,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "wrap-around",
@@ -417,7 +844,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "message-queue",
@@ -429,7 +857,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "line-minimap",
@@ -441,7 +870,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "node-wire",
@@ -453,19 +883,8 @@
    0,
    800,
    500
-  ]
- },
- {
-  "id": "blur-edge",
-  "title": "Blur edge",
-  "cat": "Scroll",
-  "added": "2026-11-23",
-  "box": [
-   0,
-   0,
-   800,
-   500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "symbol-draw",
@@ -477,7 +896,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "live-rescale",
@@ -489,7 +909,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "prompt-slots",
@@ -501,7 +922,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "parallel-runs",
@@ -513,19 +935,8 @@
    0,
    800,
    500
-  ]
- },
- {
-  "id": "pointer-morph",
-  "title": "Pointer morph",
-  "cat": "Cursor",
-  "added": "2026-11-20",
-  "box": [
-   0,
-   0,
-   800,
-   500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "fly-through",
@@ -537,7 +948,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "swipe-back",
@@ -549,31 +961,8 @@
    0,
    800,
    500
-  ]
- },
- {
-  "id": "lift-menu",
-  "title": "Lift menu",
-  "cat": "Buttons",
-  "added": "2026-11-20",
-  "box": [
-   0,
-   0,
-   800,
-   500
-  ]
- },
- {
-  "id": "rank-drag",
-  "title": "Rank drag",
-  "cat": "Data",
-  "added": "2026-11-20",
-  "box": [
-   0,
-   0,
-   800,
-   500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "stretch-slider",
@@ -585,7 +974,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "picker-wheel",
@@ -597,7 +987,8 @@
    0,
    800,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "window-settle",
@@ -609,31 +1000,8 @@
    0,
    800,
    500
-  ]
- },
- {
-  "id": "corner-float",
-  "title": "Corner float",
-  "cat": "Cards",
-  "added": "2026-11-19",
-  "box": [
-   0,
-   0,
-   800,
-   500
-  ]
- },
- {
-  "id": "photo-lift",
-  "title": "Photo lift",
-  "cat": "Images",
-  "added": "2026-11-19",
-  "box": [
-   0,
-   0,
-   800,
-   500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "follow-presence",
@@ -645,7 +1013,8 @@
    47,
    658,
    412
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "source-peek",
@@ -657,19 +1026,8 @@
    119,
    538,
    261
-  ]
- },
- {
-  "id": "passkey-sign",
-  "title": "Passkey sign-in",
-  "cat": "Feedback",
-  "added": "2026-11-17",
-  "box": [
-   171,
-   60,
-   458,
-   386
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "enrich-column",
@@ -681,19 +1039,8 @@
    50,
    658,
    410
-  ]
- },
- {
-  "id": "context-compact",
-  "title": "Context compact",
-  "cat": "Agent",
-  "added": "2026-11-17",
-  "box": [
-   131,
-   40,
-   538,
-   427
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "semantic-zoom",
@@ -705,7 +1052,8 @@
    16,
    698,
    468
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "selection-bar",
@@ -717,7 +1065,8 @@
    28,
    538,
    454
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "scrub-field",
@@ -729,7 +1078,8 @@
    77,
    658,
    352
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "generated-card",
@@ -741,7 +1091,8 @@
    17,
    498,
    472
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "message-branch",
@@ -753,7 +1104,8 @@
    96,
    538,
    319
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "agent-cursor",
@@ -765,7 +1117,8 @@
    26,
    624,
    450
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "detent-sheet",
@@ -777,7 +1130,8 @@
    5,
    446,
    495
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "lens-switch",
@@ -789,19 +1143,8 @@
    98,
    522,
    315
-  ]
- },
- {
-  "id": "card-to-page",
-  "title": "Card to page",
-  "cat": "Cards",
-  "added": "2026-11-16",
-  "box": [
-   47,
-   83,
-   706,
-   340
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "thought-fold",
@@ -813,7 +1156,8 @@
    50,
    518,
    398
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "intent-prefetch",
@@ -825,7 +1169,8 @@
    31,
    706,
    415
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "morph-bar",
@@ -837,31 +1182,8 @@
    62,
    506,
    387
-  ]
- },
- {
-  "id": "detent-dial",
-  "title": "Detent dial",
-  "cat": "Inputs",
-  "added": "2026-11-16",
-  "box": [
-   75,
-   88,
-   652,
-   335
-  ]
- },
- {
-  "id": "weight-field",
-  "title": "Weight field",
-  "cat": "Text",
-  "added": "2026-11-16",
-  "box": [
-   51,
-   68,
-   698,
-   370
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "dither-load",
@@ -873,79 +1195,8 @@
    17,
    440,
    465
-  ]
- },
- {
-  "id": "record-change",
-  "title": "Record change",
-  "cat": "Scenes",
-  "added": "2026-11-10",
-  "box": [
-   0,
-   0,
-   800,
-   500
-  ]
- },
- {
-  "id": "sketch-to-speaker",
-  "title": "Sketch to speaker",
-  "cat": "Scenes",
-  "added": "2026-11-10",
-  "box": [
-   0,
-   0,
-   800,
-   500
-  ]
- },
- {
-  "id": "lens-teardown",
-  "title": "Lens teardown",
-  "cat": "Scenes",
-  "added": "2026-11-10",
-  "box": [
-   0,
-   0,
-   800,
-   500
-  ]
- },
- {
-  "id": "flip-plinth",
-  "title": "Flip plinth",
-  "cat": "Images",
-  "added": "2026-11-10",
-  "box": [
-   1,
-   0,
-   595,
-   500
-  ]
- },
- {
-  "id": "layer-turns",
-  "title": "Layer turns",
-  "cat": "Loading",
-  "added": "2026-11-10",
-  "box": [
-   0,
-   0,
-   611,
-   500
-  ]
- },
- {
-  "id": "etched-mark",
-  "title": "Etched mark",
-  "cat": "Brand",
-  "added": "2026-11-09",
-  "box": [
-   52,
-   23,
-   696,
-   455
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "product-scrub",
@@ -957,7 +1208,8 @@
    50,
    772,
    403
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "split-bill",
@@ -969,19 +1221,8 @@
    77,
    560,
    348
-  ]
- },
- {
-  "id": "glass-tabs",
-  "title": "Glass tabs",
-  "cat": "Buttons",
-  "added": "2026-11-09",
-  "box": [
-   148,
-   80,
-   507,
-   340
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "voice-timeline",
@@ -993,7 +1234,8 @@
    91,
    678,
    317
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "brief-extract",
@@ -1005,7 +1247,8 @@
    28,
    700,
    450
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "spending-ring",
@@ -1017,19 +1260,8 @@
    42,
    619,
    410
-  ]
- },
- {
-  "id": "wiped-frost",
-  "title": "Wiped frost",
-  "cat": "Cursor",
-  "added": "2026-11-09",
-  "box": [
-   76,
-   52,
-   648,
-   396
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "glass-composer",
@@ -1041,7 +1273,8 @@
    66,
    497,
    370
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "shipment-tracker",
@@ -1053,7 +1286,8 @@
    36,
    631,
    407
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "contrast-check",
@@ -1065,7 +1299,8 @@
    33,
    440,
    414
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "session-booking",
@@ -1077,7 +1312,8 @@
    10,
    452,
    455
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "focus-pull",
@@ -1089,7 +1325,8 @@
    13,
    440,
    456
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "rising-frost",
@@ -1101,7 +1338,8 @@
    36,
    582,
    417
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "token-tuner",
@@ -1113,7 +1351,8 @@
    31,
    675,
    433
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "frost-tilt",
@@ -1125,7 +1364,8 @@
    69,
    475,
    338
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "scope-stretch",
@@ -1137,7 +1377,8 @@
    14,
    656,
    475
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "deal-to-grid",
@@ -1149,19 +1390,8 @@
    30,
    546,
    440
-  ]
- },
- {
-  "id": "cube-field",
-  "title": "Cube field",
-  "cat": "Backgrounds",
-  "added": "2026-11-06",
-  "box": [
-   0,
-   0,
-   800,
-   500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "margin-notes",
@@ -1173,7 +1403,8 @@
    0,
    654,
    500
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "snap-to-grid",
@@ -1185,19 +1416,8 @@
    40,
    648,
    424
-  ]
- },
- {
-  "id": "kerning-pass",
-  "title": "Kerning pass",
-  "cat": "Text",
-  "added": "2026-11-06",
-  "box": [
-   76,
-   79,
-   648,
-   342
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "hold-to-publish",
@@ -1209,7 +1429,8 @@
    105,
    648,
    295
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "edge-runner",
@@ -1221,7 +1442,8 @@
    39,
    676,
    426
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "segment-stretch",
@@ -1233,7 +1455,8 @@
    43,
    616,
    418
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "copy-done",
@@ -1245,7 +1468,8 @@
    57,
    632,
    389
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "undo-countdown",
@@ -1257,7 +1481,8 @@
    45,
    576,
    415
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "ask-approve",
@@ -1269,7 +1494,8 @@
    6,
    552,
    494
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "button-to-bar",
@@ -1281,7 +1507,8 @@
    103,
    552,
    298
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "step-timer",
@@ -1293,7 +1520,8 @@
    103,
    656,
    298
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "strength-meter",
@@ -1305,7 +1533,8 @@
    105,
    576,
    294
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "autosave",
@@ -1317,7 +1546,8 @@
    71,
    616,
    362
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "tool-chips",
@@ -1329,7 +1559,8 @@
    102,
    656,
    298
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "send-stop",
@@ -1341,7 +1572,8 @@
    112,
    576,
    280
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "travelling-tooltip",
@@ -1353,6 +1585,1428 @@
    45,
    656,
    414
-  ]
+  ],
+  "tier": 2
+ },
+ {
+  "id": "day-tiles",
+  "title": "Flip tiles",
+  "cat": "Scroll",
+  "box": [
+   4,
+   8,
+   792,
+   492
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-ascii-motion",
+  "title": "ASCII ring",
+  "cat": "Backgrounds",
+  "box": [
+   2,
+   2,
+   796,
+   498
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-fomo-counter",
+  "title": "Avatar counter",
+  "cat": "Data",
+  "box": [
+   142,
+   46,
+   479,
+   412
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-dismiss-burst",
+  "title": "Dismiss burst",
+  "cat": "Feedback",
+  "box": [
+   0,
+   28,
+   688,
+   447
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-asset-swap",
+  "title": "Swap places",
+  "cat": "Cards",
+  "box": [
+   174,
+   20,
+   452,
+   451
+  ],
+  "tier": 3
+ },
+ {
+  "id": "showcase-text",
+  "title": "Scroll-lit paragraph",
+  "cat": "Text",
+  "box": [
+   29,
+   98,
+   737,
+   402
+  ],
+  "tier": 3
+ },
+ {
+  "id": "forma",
+  "title": "Moodboard to site",
+  "cat": "Scenes",
+  "box": [
+   0,
+   0,
+   724,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "rise",
+  "title": "Rise",
+  "cat": "Scroll",
+  "box": [
+   0,
+   62,
+   793,
+   378
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-juggler",
+  "title": "Juggler",
+  "cat": "Cursor",
+  "box": [
+   0,
+   7,
+   800,
+   493
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-line-scrub",
+  "title": "Line morph",
+  "cat": "Data",
+  "box": [
+   0,
+   1,
+   800,
+   499
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-chat-thinking",
+  "title": "Thinking",
+  "cat": "Loading",
+  "box": [
+   26,
+   0,
+   748,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-floor-word",
+  "title": "Floor word",
+  "cat": "Brand",
+  "box": [
+   4,
+   0,
+   792,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-calendar",
+  "title": "Week drag",
+  "cat": "Cards",
+  "box": [
+   0,
+   43,
+   800,
+   367
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-rc-sentence-hero",
+  "title": "Picture sentence",
+  "cat": "Text",
+  "box": [
+   12,
+   73,
+   748,
+   340
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-wake-slider",
+  "title": "Wake slider",
+  "cat": "Inputs",
+  "box": [
+   145,
+   51,
+   510,
+   398
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-folder-upload",
+  "title": "Folder upload",
+  "cat": "Loading",
+  "box": [
+   174,
+   100,
+   455,
+   362
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-color-cards",
+  "title": "Shuffle cards",
+  "cat": "Cards",
+  "box": [
+   0,
+   0,
+   737,
+   483
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-dock",
+  "title": "Magnifying dock",
+  "cat": "Buttons",
+  "box": [
+   0,
+   0,
+   787,
+   358
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-keyboard-explode",
+  "title": "Exploded key",
+  "cat": "Scenes",
+  "box": [
+   8,
+   7,
+   556,
+   493
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-like",
+  "title": "Bookmark pop",
+  "cat": "Buttons",
+  "box": [
+   30,
+   0,
+   740,
+   494
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-label-input",
+  "title": "Notched label",
+  "cat": "Inputs",
+  "box": [
+   75,
+   0,
+   650,
+   429
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-abacus-hover",
+  "title": "Abacus sweep",
+  "cat": "Cursor",
+  "box": [
+   3,
+   5,
+   795,
+   493
+  ],
+  "tier": 3
+ },
+ {
+  "id": "live-clock",
+  "title": "Ticking clock",
+  "cat": "Data",
+  "box": [
+   2,
+   110,
+   590,
+   268
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-folder-swallow",
+  "title": "Into the folder",
+  "cat": "Loading",
+  "box": [
+   22,
+   0,
+   756,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-rc-pinned",
+  "title": "Pinned story",
+  "cat": "Scroll",
+  "box": [
+   12,
+   32,
+   776,
+   401
+  ],
+  "tier": 3
+ },
+ {
+  "id": "curtain-footer",
+  "title": "Curtain footer",
+  "cat": "Brand",
+  "box": [
+   0,
+   39,
+   800,
+   461
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-liq-create",
+  "title": "Liquid menu",
+  "cat": "Buttons",
+  "box": [
+   0,
+   0,
+   800,
+   419
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-code-input",
+  "title": "Code cells",
+  "cat": "Inputs",
+  "box": [
+   30,
+   77,
+   740,
+   336
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-status-morph",
+  "title": "Status morph",
+  "cat": "Loading",
+  "box": [
+   2,
+   2,
+   798,
+   496
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-pond",
+  "title": "Koi pond",
+  "cat": "Cursor",
+  "box": [
+   0,
+   0,
+   799,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-time-scrubber",
+  "title": "Day ruler",
+  "cat": "Inputs",
+  "box": [
+   99,
+   51,
+   602,
+   398
+  ],
+  "tier": 3
+ },
+ {
+  "id": "tour-list",
+  "title": "Pinned list",
+  "cat": "Scroll",
+  "box": [
+   4,
+   16,
+   786,
+   484
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-assembly",
+  "title": "Assembly line",
+  "cat": "Scenes",
+  "box": [
+   4,
+   84,
+   792,
+   416
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-boarding-pass",
+  "title": "Tear-off stub",
+  "cat": "Cards",
+  "box": [
+   12,
+   56,
+   788,
+   444
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-rc-depth-wall",
+  "title": "Drift wall",
+  "cat": "Images",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lime-load-wipe",
+  "title": "Lime wipe",
+  "cat": "Loading",
+  "box": [
+   2,
+   80,
+   580,
+   344
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-xray-grain",
+  "title": "X-ray scan",
+  "cat": "Cursor",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-stamp-press",
+  "title": "Stamp press",
+  "cat": "Feedback",
+  "box": [
+   85,
+   0,
+   715,
+   459
+  ],
+  "tier": 3
+ },
+ {
+  "id": "word-reveal",
+  "title": "Word reveal",
+  "cat": "Text",
+  "box": [
+   3,
+   141,
+   477,
+   217
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-liq-toggle",
+  "title": "Liquid toggle",
+  "cat": "Buttons",
+  "box": [
+   0,
+   9,
+   800,
+   464
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-fluted-glass",
+  "title": "Fluted glass",
+  "cat": "Cursor",
+  "box": [
+   2,
+   52,
+   751,
+   448
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-rc-saas",
+  "title": "Lit slots",
+  "cat": "Scenes",
+  "box": [
+   2,
+   33,
+   796,
+   435
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-hoop-upload",
+  "title": "Hoop toss",
+  "cat": "Loading",
+  "box": [
+   0,
+   5,
+   800,
+   495
+  ],
+  "tier": 3
+ },
+ {
+  "id": "ridges",
+  "title": "Rising ridges",
+  "cat": "Backgrounds",
+  "box": [
+   0,
+   0,
+   800,
+   489
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-aspect",
+  "title": "Crop ratio",
+  "cat": "Images",
+  "box": [
+   180,
+   20,
+   440,
+   460
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-text-morph",
+  "title": "Text morph",
+  "cat": "Text",
+  "box": [
+   3,
+   2,
+   795,
+   495
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-dot-island",
+  "title": "Dot-matrix island",
+  "cat": "Loading",
+  "box": [
+   111,
+   90,
+   578,
+   263
+  ],
+  "tier": 3
+ },
+ {
+  "id": "caps-roll",
+  "title": "Rolling caption",
+  "cat": "Scroll",
+  "box": [
+   180,
+   12,
+   440,
+   467
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-age-slider",
+  "title": "Tick slider",
+  "cat": "Inputs",
+  "box": [
+   7,
+   32,
+   786,
+   358
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-live-tiles",
+  "title": "Live tiles",
+  "cat": "Data",
+  "box": [
+   0,
+   0,
+   800,
+   468
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-magnify-dock",
+  "title": "Loupe row",
+  "cat": "Images",
+  "box": [
+   2,
+   19,
+   770,
+   462
+  ],
+  "tier": 3
+ },
+ {
+  "id": "strata-tour",
+  "title": "Image to system",
+  "cat": "Scenes",
+  "box": [
+   0,
+   26,
+   671,
+   474
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-permission-toggle",
+  "title": "Stretch toggle",
+  "cat": "Buttons",
+  "box": [
+   6,
+   28,
+   788,
+   407
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-rc-scroll-kit",
+  "title": "Scroll kit",
+  "cat": "Scroll",
+  "box": [
+   12,
+   0,
+   776,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-holo-card",
+  "title": "Foil tilt",
+  "cat": "Cards",
+  "box": [
+   2,
+   28,
+   798,
+   444
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-seek",
+  "title": "Search morph",
+  "cat": "Buttons",
+  "box": [
+   86,
+   0,
+   628,
+   495
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-agent-inbox",
+  "title": "Inbox arrival",
+  "cat": "Feedback",
+  "box": [
+   12,
+   5,
+   776,
+   493
+  ],
+  "tier": 3
+ },
+ {
+  "id": "marker",
+  "title": "Highlighter",
+  "cat": "Text",
+  "box": [
+   2,
+   13,
+   695,
+   371
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-rc-load",
+  "title": "Loader to hero",
+  "cat": "Loading",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-image-compare",
+  "title": "Compare slider",
+  "cat": "Images",
+  "box": [
+   96,
+   33,
+   609,
+   439
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-signature",
+  "title": "Signature ink",
+  "cat": "Inputs",
+  "box": [
+   129,
+   16,
+   542,
+   401
+  ],
+  "tier": 3
+ },
+ {
+  "id": "listing-story",
+  "title": "Print to video",
+  "cat": "Scenes",
+  "box": [
+   0,
+   13,
+   698,
+   487
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-rc-fit-headline",
+  "title": "Fitted headline",
+  "cat": "Brand",
+  "box": [
+   17,
+   4,
+   772,
+   496
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-one-time-code",
+  "title": "Code ripple",
+  "cat": "Inputs",
+  "box": [
+   126,
+   0,
+   548,
+   448
+  ],
+  "tier": 3
+ },
+ {
+  "id": "halftone",
+  "title": "Halftone wave",
+  "cat": "Backgrounds",
+  "box": [
+   4,
+   66,
+   792,
+   428
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-image-accordion",
+  "title": "Accordion panels",
+  "cat": "Images",
+  "box": [
+   12,
+   11,
+   776,
+   485
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-rc-agent",
+  "title": "Checked run",
+  "cat": "Loading",
+  "box": [
+   2,
+   15,
+   796,
+   470
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-post-stack",
+  "title": "Fanning deck",
+  "cat": "Cards",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-stock-sellers",
+  "title": "Skeleton rows",
+  "cat": "Loading",
+  "box": [
+   74,
+   0,
+   652,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-weather-widget",
+  "title": "Weather scene",
+  "cat": "Scenes",
+  "box": [
+   0,
+   6,
+   800,
+   494
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-shredder",
+  "title": "Shredder",
+  "cat": "Feedback",
+  "box": [
+   20,
+   0,
+   732,
+   386
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-flag-carousel",
+  "title": "Cloth carousel",
+  "cat": "Images",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "smooth-scroll",
+  "title": "Smooth scroll",
+  "cat": "Scroll",
+  "box": [
+   0,
+   41,
+   800,
+   459
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-slide-confirm",
+  "title": "Slide to confirm",
+  "cat": "Inputs",
+  "box": [
+   180,
+   8,
+   441,
+   490
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-toolbar",
+  "title": "Spring toolbar",
+  "cat": "Buttons",
+  "box": [
+   8,
+   5,
+   784,
+   450
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-liquid-flood",
+  "title": "Edge flood",
+  "cat": "Cursor",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-share-sheet",
+  "title": "Share sheet morph",
+  "cat": "Buttons",
+  "box": [
+   0,
+   58,
+   791,
+   418
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-lit-words",
+  "title": "Words light as you read",
+  "cat": "Text",
+  "box": [
+   20,
+   81,
+   706,
+   338
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-pipeline",
+  "title": "Board drag",
+  "cat": "Cards",
+  "box": [
+   0,
+   24,
+   800,
+   462
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-rc-formations",
+  "title": "Scroll formations",
+  "cat": "Scroll",
+  "box": [
+   11,
+   20,
+   769,
+   459
+  ],
+  "tier": 3
+ },
+ {
+  "id": "floor-mark",
+  "title": "Leaning wordmark",
+  "cat": "Brand",
+  "box": [
+   4,
+   55,
+   792,
+   445
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-live-bento",
+  "title": "Live bento",
+  "cat": "Data",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-grain-glass",
+  "title": "Glass lens",
+  "cat": "Cursor",
+  "box": [
+   6,
+   48,
+   786,
+   404
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-sketch-to-final",
+  "title": "Sketch to final",
+  "cat": "Scenes",
+  "box": [
+   0,
+   2,
+   798,
+   498
+  ],
+  "tier": 3
+ },
+ {
+  "id": "flow",
+  "title": "Flow field",
+  "cat": "Backgrounds",
+  "box": [
+   146,
+   9,
+   508,
+   489
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-rc-micro",
+  "title": "Six small moments",
+  "cat": "Buttons",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-type-poster-grid",
+  "title": "Type lens",
+  "cat": "Cursor",
+  "box": [
+   3,
+   2,
+   797,
+   498
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-iso-draw",
+  "title": "Isometric draw",
+  "cat": "Scenes",
+  "box": [
+   12,
+   6,
+   690,
+   494
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-step-player",
+  "title": "Step player",
+  "cat": "Loading",
+  "box": [
+   100,
+   17,
+   599,
+   466
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-toast-stack",
+  "title": "Toast stack",
+  "cat": "Feedback",
+  "box": [
+   15,
+   75,
+   771,
+   350
+  ],
+  "tier": 3
+ },
+ {
+  "id": "price-halves",
+  "title": "Joining halves",
+  "cat": "Cards",
+  "box": [
+   0,
+   65,
+   725,
+   372
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-relight",
+  "title": "Relight",
+  "cat": "Brand",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-card-swap",
+  "title": "Card flick",
+  "cat": "Cards",
+  "box": [
+   76,
+   77,
+   668,
+   368
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-scroll-shrink",
+  "title": "Shrinking lines",
+  "cat": "Scroll",
+  "box": [
+   92,
+   0,
+   616,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-loaders",
+  "title": "Four loaders",
+  "cat": "Loading",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-sleepy-footer",
+  "title": "Sleepy footer",
+  "cat": "Brand",
+  "box": [
+   8,
+   24,
+   778,
+   476
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-checklist",
+  "title": "Checklist",
+  "cat": "Feedback",
+  "box": [
+   122,
+   0,
+   556,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "contours",
+  "title": "Contour lines",
+  "cat": "Backgrounds",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "odometer",
+  "title": "Odometer",
+  "cat": "Data",
+  "box": [
+   39,
+   93,
+   722,
+   328
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-folding-bill",
+  "title": "Page fold",
+  "cat": "Cards",
+  "box": [
+   180,
+   12,
+   440,
+   488
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-life-of-button",
+  "title": "Button life cycle",
+  "cat": "Buttons",
+  "box": [
+   12,
+   105,
+   451,
+   294
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-physics-404",
+  "title": "Physics 404",
+  "cat": "Feedback",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-stacked-bars",
+  "title": "Stacked bars",
+  "cat": "Data",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-id-card",
+  "title": "Sleeve and stamp",
+  "cat": "Cards",
+  "box": [
+   104,
+   0,
+   592,
+   442
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-eye-tracker",
+  "title": "Watching eyes",
+  "cat": "Cursor",
+  "box": [
+   20,
+   73,
+   743,
+   355
+  ],
+  "tier": 3
+ },
+ {
+  "id": "glass-cube",
+  "title": "Turning cube",
+  "cat": "Brand",
+  "box": [
+   4,
+   49,
+   774,
+   415
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-voice-wave",
+  "title": "Voice wave",
+  "cat": "Inputs",
+  "box": [
+   63,
+   63,
+   675,
+   377
+  ],
+  "tier": 3
+ },
+ {
+  "id": "practice-story",
+  "title": "Form to site",
+  "cat": "Scenes",
+  "box": [
+   0,
+   38,
+   665,
+   462
+  ],
+  "tier": 3
+ },
+ {
+  "id": "fast-scroll",
+  "title": "Fast scroll",
+  "cat": "Scroll",
+  "box": [
+   12,
+   0,
+   788,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-ticket-print",
+  "title": "Ticket printer",
+  "cat": "Feedback",
+  "box": [
+   25,
+   109,
+   732,
+   365
+  ],
+  "tier": 3
+ },
+ {
+  "id": "lab-merge-diff",
+  "title": "Word merge",
+  "cat": "Text",
+  "box": [
+   2,
+   5,
+   796,
+   464
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-voice-note",
+  "title": "Hold to record",
+  "cat": "Inputs",
+  "box": [
+   92,
+   0,
+   616,
+   500
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pick-sound",
+  "title": "Player morph",
+  "cat": "Buttons",
+  "box": [
+   165,
+   17,
+   470,
+   466
+  ],
+  "tier": 3
+ },
+ {
+  "id": "record-change",
+  "title": "Record change",
+  "cat": "Scenes",
+  "added": "2026-11-10",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 4
+ },
+ {
+  "id": "sketch-to-speaker",
+  "title": "Sketch to speaker",
+  "cat": "Scenes",
+  "added": "2026-11-10",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 4
+ },
+ {
+  "id": "lens-teardown",
+  "title": "Lens teardown",
+  "cat": "Scenes",
+  "added": "2026-11-10",
+  "box": [
+   0,
+   0,
+   800,
+   500
+  ],
+  "tier": 4
+ },
+ {
+  "id": "flip-plinth",
+  "title": "Flip plinth",
+  "cat": "Images",
+  "added": "2026-11-10",
+  "box": [
+   1,
+   0,
+   595,
+   500
+  ],
+  "tier": 4
+ },
+ {
+  "id": "layer-turns",
+  "title": "Layer turns",
+  "cat": "Loading",
+  "added": "2026-11-10",
+  "box": [
+   0,
+   0,
+   611,
+   500
+  ],
+  "tier": 4
  }
 ]

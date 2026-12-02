@@ -3,10 +3,14 @@
 //   node scripts/motion/sync.cjs
 //
 // Reads ~/Desktop/qbix/motion (data.js = the catalogue, tools/boxes.json = where
-// each piece's content sits in its 800 × 500 tile), takes the Studio pieces
-// (the ones with an `added` date), copies each one's hover film and thumbnail
-// into public/assets/motion/, and writes app/vibe-coding/motion-pieces.json,
-// newest first. Which of them the Lab page shows is app/vibe-coding/selected.ts.
+// each piece's content sits in its 800 × 500 tile, exports/ = the films Yuan
+// has downloaded), copies every piece's hover film and thumbnail into
+// public/assets/motion/, and writes app/vibe-coding/motion-pieces.json in the
+// order the Lab page shows them:
+//   1. the pieces Yuan has downloaded a film of, latest download first
+//   2. the other dated pieces, newest first
+//   3. the early pieces (no date), in the catalogue's order
+//   4. the 3D pieces (three.js), last
 const fs = require("fs");
 const path = require("path");
 const os = require("os");
@@ -22,29 +26,49 @@ const items = lib.items || Object.values(lib).find(Array.isArray);
 const boxes = JSON.parse(fs.readFileSync(path.join(LIB, "tools/boxes.json"), "utf8"));
 const cats = Object.fromEntries(lib.cats.map((c) => [c.id, c.title]));
 
+// the films downloaded from the library: exports/<id>-<format>-<secs>s.mp4, by the time each was made
+const downloaded = {};
+for (const f of fs.readdirSync(path.join(LIB, "exports"))) {
+  const m = f.match(/^(.+)-(?:16x9|1x1|9x16)-\d+s\.mp4$/);
+  if (!m) continue;
+  const at = fs.statSync(path.join(LIB, "exports", f)).mtime.toISOString();
+  if (!downloaded[m[1]] || at > downloaded[m[1]]) downloaded[m[1]] = at;
+}
+
 fs.mkdirSync(OUT, { recursive: true });
 const pieces = [];
-for (const it of items) {
-  if (!it.added) continue;
+items.forEach((it, i) => {
   const film = path.join(LIB, "previews", `${it.id}.mp4`);
   const thumb = path.join(LIB, "thumbs", `${it.id}.jpg`);
   if (!fs.existsSync(film) || !fs.existsSync(thumb)) {
     console.log("! no film or thumbnail:", it.id);
-    continue;
+    return;
   }
   fs.copyFileSync(film, path.join(OUT, `${it.id}.mp4`));
   fs.copyFileSync(thumb, path.join(OUT, `${it.id}.jpg`));
+  const demo = fs.readFileSync(path.join(LIB, "demos", `${it.id}.html`), "utf8");
+  const three = /three(\.min|-plus)\.js/.test(demo);
+  const group = downloaded[it.id] ? 1 : three ? 4 : it.added ? 2 : 3;
   pieces.push({
     id: it.id,
     title: it.title,
     cat: cats[it.cat] || it.cat,
-    added: it.added,
+    ...(it.added ? { added: it.added } : {}),
+    ...(downloaded[it.id] ? { downloaded: downloaded[it.id].slice(0, 10) } : {}),
     // x, y, width, height of the content inside the 800 × 500 tile
     box: boxes[it.id] || [0, 0, 800, 500],
+    // 1 downloaded · 2 dated · 3 early · 4 3D
+    tier: group,
+    _k: group === 1 ? downloaded[it.id] : it.added || "",
+    _i: i,
   });
+});
+// by group; inside a group latest first, then the catalogue's own order
+pieces.sort((a, b) => a.tier - b.tier || b._k.localeCompare(a._k) || a._i - b._i);
+for (const p of pieces) {
+  delete p._k;
+  delete p._i;
 }
-// newest first; within a day, the catalogue's own order
-pieces.sort((a, b) => b.added.localeCompare(a.added));
 
 // drop films of pieces that left the library
 const keep = new Set(pieces.flatMap((p) => [`${p.id}.mp4`, `${p.id}.jpg`]));
