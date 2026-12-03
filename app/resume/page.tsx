@@ -5,9 +5,11 @@ import { Nav } from "@/components/Nav";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 
+import { RESUME_HREF } from "@/lib/site";
+
 const easePortfolio = [0.25, 0.1, 0.25, 1] as const;
 
-const RESUME_PDF = "/assets/resume/Product%20Designer%20-%20Yuan%20Fang%20May.pdf";
+const RESUME_PDF = RESUME_HREF;
 
 export default function ResumePage() {
   const prefersReducedMotion = useReducedMotion();

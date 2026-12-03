@@ -4,6 +4,7 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
 import { LimeMark } from "@/components/LimeMark";
 import { SplitTextChars } from "@/components/SplitBtn";
+import { RESUME_HREF } from "@/lib/site";
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
 
@@ -142,7 +143,7 @@ export function Contact() {
             <SplitTextChars text="Say hello ↗" />
           </a>
           <a
-            href="/assets/resume/Product%20Designer%20-%20Yuan%20Fang%20May.pdf"
+            href={RESUME_HREF}
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center rounded-full border border-[rgba(0,0,0,0.08)] bg-white px-8 py-3 text-sm font-medium text-textPrimary shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-textPrimary focus-visible:ring-offset-2"

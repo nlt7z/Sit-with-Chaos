@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SplitTextChars } from "@/components/SplitBtn";
+import { RESUME_HREF } from "@/lib/site";
 
 // About is not shipped yet — nav is Work · Lab · Resume.
 const navLinks = [
@@ -16,7 +17,7 @@ const navLinks = [
 // pill button so it reads as the primary call to action.
 const resumeLink = {
   label: "Resume",
-  href: "/assets/resume/Product%20Designer%20-%20Yuan%20Fang%20May.pdf",
+  href: RESUME_HREF,
 } as const;
 
 type NavProps = {
